@@ -1,0 +1,13 @@
+name = "Fusion (Connected Textures)"
+filename = "fusion-1.3.17-forge-mc1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/p19vrgc2/versions/s9BwVK9u/fusion-1.3.17-forge-mc1.20.1.jar"
+hash-format = "sha512"
+hash = "1d64b335986aed75d67717551fe1f7c3cb1943c27160259368168a01c0fef220666d6678306ec54d2f4747f1009fcdde204dba833cd9e6d7b4369e1ed59cfccd"
+
+[update]
+[update.modrinth]
+mod-id = "p19vrgc2"
+version = "s9BwVK9u"

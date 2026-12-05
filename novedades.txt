@@ -1,0 +1,4 @@
+# Novedades que muestra la terminal del menu. Una frase por linea, la mas nueva arriba.
+Pack 0.1.0: optimizacion, dungeons, jefes y voz por proximidad.
+Se agrego Kotlin for Forge.
+Nuevo menu de TOPCRAFT - Deadlock Edition.

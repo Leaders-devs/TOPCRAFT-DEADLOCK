@@ -1,0 +1,13 @@
+name = "Supplementaries"
+filename = "supplementaries-1.20-3.1.45-forge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/fFEIiSDQ/versions/geO7x6Vi/supplementaries-1.20-3.1.45-forge.jar"
+hash-format = "sha512"
+hash = "c36348069266890b8476e515bd44a571c6632a406a61b2d2e4fc121fd47fdbb2127e28dbffc8dff0242b8e2dea1968e64c68a370408aee9d090b26070e767bdf"
+
+[update]
+[update.modrinth]
+mod-id = "fFEIiSDQ"
+version = "geO7x6Vi"

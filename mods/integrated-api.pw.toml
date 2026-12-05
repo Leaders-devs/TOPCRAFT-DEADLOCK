@@ -1,0 +1,13 @@
+name = "Integrated API"
+filename = "integrated_api-forge-1.20.1-1.10.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/V6fKbpBN/versions/JJrPQ92w/integrated_api-forge-1.20.1-1.10.1.jar"
+hash-format = "sha512"
+hash = "6fd9b6984177841f40b84f000afa4c1e08d64ffd2bd5a8dfb29fe3034cd4177e3c8f449c09168d90c372f5d9aaef2d9c669dde84584a0fbdc0ff66548eb2e33c"
+
+[update]
+[update.modrinth]
+mod-id = "V6fKbpBN"
+version = "JJrPQ92w"

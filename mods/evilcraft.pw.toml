@@ -1,0 +1,13 @@
+name = "EvilCraft"
+filename = "EvilCraft-1.20.1-1.3.7.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3ANq2btA/versions/QMg0FP8l/EvilCraft-1.20.1-1.3.7.jar"
+hash-format = "sha512"
+hash = "09b5667226087c76915cf5dab1cb33ddc3d12da0d11de204f1b6577ffe7f43e4f505509b2c6600716278463043fd913f954d909c076481ebf5fee8a7081dfca5"
+
+[update]
+[update.modrinth]
+mod-id = "3ANq2btA"
+version = "QMg0FP8l"

@@ -325,20 +325,31 @@ func install() {
 	if profiles == nil {
 		profiles = map[string]any{}
 	}
+	// SKlauncher puede cambiar el ID del perfil: reutilizamos el que apunte a nuestra carpeta.
+	key := profileID
+	for k, v := range profiles {
+		if m, ok := v.(map[string]any); ok {
+			if gd, _ := m["gameDir"].(string); strings.EqualFold(filepath.Clean(gd), filepath.Clean(gameDir)) {
+				key = k
+				break
+			}
+		}
+	}
 	now := time.Now().Format(time.RFC3339)
 	created := now
-	if old, ok := profiles[profileID].(map[string]any); ok {
+	if old, ok := profiles[key].(map[string]any); ok {
 		if c, ok := old["created"].(string); ok {
 			created = c
 		}
 	}
 	icon, _ := files.ReadFile("assets/icon.png")
 	agent := shortPath(filepath.Join(gameDir, "topcraft-updater.jar"))
-	profiles[profileID] = map[string]any{
+	profiles[key] = map[string]any{
 		"name":          packName,
 		"type":          "custom",
 		"gameDir":       gameDir,
 		"lastVersionId": forgeID,
+		"memoryMax":     6144,
 		"javaArgs":      baseJVMArgs + " -javaagent:" + agent,
 		"icon":          "data:image/png;base64," + base64.StdEncoding.EncodeToString(icon),
 		"resolution":    map[string]any{"width": 1280, "height": 720, "fullscreen": false},
@@ -346,7 +357,7 @@ func install() {
 		"lastUsed":      now,
 	}
 	doc["profiles"] = profiles
-	doc["selectedProfile"] = profileID
+	doc["selectedProfile"] = key
 	pretty, _ := json.MarshalIndent(doc, "", "  ")
 	if err := os.WriteFile(profPath, pretty, 0o644); err != nil {
 		fail(6, err)

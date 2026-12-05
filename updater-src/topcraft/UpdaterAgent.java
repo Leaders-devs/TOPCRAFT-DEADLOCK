@@ -75,6 +75,21 @@ public final class UpdaterAgent {
                 log.println("Tiempo agotado (5 min); el juego arranca sin actualizar.");
             } else {
                 log.println("Termino con codigo " + p.exitValue());
+                if (p.exitValue() == 0) {
+                    // Guarda la version instalada para que el menu sepa si esta al dia
+                    try {
+                        java.net.http.HttpClient http = java.net.http.HttpClient.newHttpClient();
+                        java.net.http.HttpResponse<String> r = http.send(
+                                java.net.http.HttpRequest.newBuilder(java.net.URI.create(packUrl)).build(),
+                                java.net.http.HttpResponse.BodyHandlers.ofString());
+                        if (r.statusCode() == 200) {
+                            java.nio.file.Files.writeString(new File(gameDir, "topcraft-pack.toml").toPath(), r.body());
+                            log.println("Version del pack guardada.");
+                        }
+                    } catch (Exception ex) {
+                        log.println("No se pudo guardar la version del pack: " + ex);
+                    }
+                }
             }
         } catch (Throwable t) {
             if (log != null) { log.println("Error: " + t); t.printStackTrace(log); }
