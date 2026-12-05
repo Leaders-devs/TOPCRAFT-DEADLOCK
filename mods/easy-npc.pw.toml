@@ -1,0 +1,13 @@
+name = "Easy NPC"
+filename = "easy_npc_bundle-forge-1.20.1-7.21.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CgGEe1h3/versions/gHEk90Y4/easy_npc_bundle-forge-1.20.1-7.21.0.jar"
+hash-format = "sha512"
+hash = "a77e01aed8854313d7e18ccc0a073ce993e944f6a1bbb98493bc6fd49497d1a3f71e877b0f919b3b48b25013ac7fa84ffb0822f62c745aa348259ea723074731"
+
+[update]
+[update.modrinth]
+mod-id = "CgGEe1h3"
+version = "gHEk90Y4"

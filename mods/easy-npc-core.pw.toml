@@ -1,0 +1,13 @@
+name = "Easy NPC: Core"
+filename = "easy_npc-forge-1.20.1-7.21.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Epm6R3P2/versions/wYw25cBR/easy_npc-forge-1.20.1-7.21.0.jar"
+hash-format = "sha512"
+hash = "a04ab59e8f3fad4fd478a24e50537c56342f6637f735f818247865c646fcbc260fe8ebaf0e1cf7f1a399104364e6eaa06966b5503ea23c9655bda67ca2598f4f"
+
+[update]
+[update.modrinth]
+mod-id = "Epm6R3P2"
+version = "wYw25cBR"
