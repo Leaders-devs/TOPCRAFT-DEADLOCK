@@ -1,10 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "armar-pack.ps1"
-hash = "2a60e1914bfa77e260426a5a3ac5a54d879cea2b4a0040e0a8aaf0a45cd1018e"
-
-[[files]]
 file = "mods/alexs-mobs.pw.toml"
 hash = "e1016eb125a5a41a10f80847eb00affae0e539e703846f303949ed5d82b7f1bf"
 metafile = true
