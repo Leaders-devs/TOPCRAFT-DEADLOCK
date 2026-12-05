@@ -1,22 +1,6 @@
 hash-format = "sha256"
 
 [[files]]
-file = "TOPCRAFT.lnk"
-hash = "f21a5bc8d25b21b0bb6e32661c191f5b0d5ea2d283f285a38277127161c11020"
-
-[[files]]
-file = "agregar-aventura.ps1"
-hash = "9d9be284b9b27095458cd2fa30a80a9d3d2750bf177c9a85290afdedbd06a087"
-
-[[files]]
-file = "agregar-favoritos.ps1"
-hash = "e5ec17284ca64debe50911f991edd949596ec15b1f5ca49f633d92388c1d23e9"
-
-[[files]]
-file = "fallidos-aventura.txt"
-hash = "c00b3152504e80be43cb2d816a434fbf73a70247a71cc837ad229c49c98fd682"
-
-[[files]]
 file = "mods/ai-improvements.pw.toml"
 hash = "a2c8b09b27514ebbf069afb6b28e5adb643c333dda0668b118e54bd949910ec5"
 metafile = true
@@ -350,6 +334,10 @@ metafile = true
 file = "mods/terralith.pw.toml"
 hash = "3b61fcf1c80cfdd79282be71ddfa9cce02fc13f8d87a760db455e2a97b801f40"
 metafile = true
+
+[[files]]
+file = "mods/topcraft-1.0.jar"
+hash = "0bdb998c4e0a7642ae7ce6787fcf742b57f18d9e598135f78f78f33cd9440111"
 
 [[files]]
 file = "mods/towns-and-towers.pw.toml"

@@ -5,3 +5,7 @@ README.md
 .gitignore
 .packwizignore
 novedades.txt
+*.ps1
+*.lnk
+fallidos*.txt
+packwiz.exe
