@@ -17,19 +17,35 @@ public final class UpdaterAgent {
     static final String DEFAULT_PACK =
         "https://raw.githubusercontent.com/Leaders-devs/TOPCRAFT-DEADLOCK/main/pack.toml";
 
+    /** Usa --gameDir de los argumentos de Minecraft; si no esta, la carpeta del jar. */
+    static File findGameDir(File fallback) {
+        String cmd = System.getProperty("sun.java.command", "");
+        String[] parts = cmd.split(" ");
+        for (int i = 0; i < parts.length - 1; i++) {
+            if (parts[i].equals("--gameDir")) {
+                StringBuilder sb = new StringBuilder(parts[i + 1]);
+                for (int j = i + 2; j < parts.length && !parts[j].startsWith("--"); j++) sb.append(' ').append(parts[j]);
+                File f = new File(sb.toString());
+                if (f.isDirectory()) return f;
+            }
+        }
+        return fallback;
+    }
+
     public static void premain(String args, Instrumentation inst) {
         File gameDir = null;
         PrintWriter log = null;
         try {
             File jar = Paths.get(UpdaterAgent.class.getProtectionDomain()
                     .getCodeSource().getLocation().toURI()).toFile();
-            gameDir = jar.getParentFile();
+            gameDir = findGameDir(jar.getParentFile());
             log = new PrintWriter(new FileWriter(new File(gameDir, "topcraft-updater.log"), false));
             log.println("[" + LocalDateTime.now() + "] TopCraft Updater");
             log.println("Carpeta del juego: " + gameDir);
 
             String packUrl = (args != null && !args.isBlank()) ? args.trim() : DEFAULT_PACK;
             File bootstrap = new File(gameDir, "packwiz-installer-bootstrap.jar");
+            if (!bootstrap.isFile()) bootstrap = new File(jar.getParentFile(), "packwiz-installer-bootstrap.jar");
             if (!bootstrap.isFile()) {
                 log.println("No se encontro " + bootstrap.getName() + ", se omite la actualizacion.");
                 return;
@@ -37,8 +53,15 @@ public final class UpdaterAgent {
             String javaBin = Paths.get(System.getProperty("java.home"), "bin",
                     System.getProperty("os.name").toLowerCase().contains("win") ? "java.exe" : "java").toString();
 
-            ProcessBuilder pb = new ProcessBuilder(javaBin, "-jar", bootstrap.getAbsolutePath(),
-                    "-s", "client", "--pack-folder", gameDir.getAbsolutePath(), packUrl);
+            java.util.List<String> cmd = new java.util.ArrayList<>(java.util.List.of(
+                    javaBin, "-jar", bootstrap.getAbsolutePath()));
+            File installer = new File(bootstrap.getParentFile(), "packwiz-installer.jar");
+            if (installer.isFile()) {
+                // Usa la copia local y no consulta la API de GitHub (evita el error 403)
+                cmd.addAll(java.util.List.of("--bootstrap-no-update", "--bootstrap-main-jar", installer.getAbsolutePath()));
+            }
+            cmd.addAll(java.util.List.of("-s", "client", "--pack-folder", gameDir.getAbsolutePath(), packUrl));
+            ProcessBuilder pb = new ProcessBuilder(cmd);
             pb.directory(gameDir);
             pb.environment().remove("JAVA_TOOL_OPTIONS");
             pb.redirectErrorStream(true);
