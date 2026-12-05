@@ -1,4 +1,5 @@
 updater-src/
+installer-src/
 armar-pack.ps1
 README.md
 .gitignore

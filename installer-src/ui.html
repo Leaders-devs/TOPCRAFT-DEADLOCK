@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Instalador · TOPCRAFT - Deadlock Edition</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --line:#232a33; --text:#d8dee6; --dim:#7b8794; --acc:#e5383b; --ok:#3ecf6e; --warn:#f2c14e; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(circle at 50% 0%, #1a1f27 0%, var(--bg) 60%); color:var(--text); font-family:"Cascadia Mono","Consolas",monospace; }
+  .card { width:min(640px,92vw); background:var(--panel); border:1px solid var(--line); border-radius:6px; box-shadow:0 20px 60px rgba(0,0,0,.5); overflow:hidden; }
+  .bar { display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); color:var(--dim); font-size:12px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#2b323c; }
+  .head { display:flex; gap:20px; align-items:center; padding:24px; }
+  .head img { width:96px; height:96px; image-rendering:pixelated; }
+  h1 { margin:0; font-size:22px; letter-spacing:2px; }
+  h1 span { color:var(--acc); }
+  .sub { color:var(--dim); font-size:13px; margin-top:6px; }
+  .body { padding:0 24px 24px; }
+  .note { font-size:12px; color:var(--warn); border-left:2px solid var(--warn); padding:6px 10px; margin-bottom:16px; background:rgba(242,193,78,.06); }
+  button { width:100%; padding:14px; font:inherit; font-size:16px; letter-spacing:3px; color:#fff; background:var(--acc); border:none; border-radius:4px; cursor:pointer; }
+  button:hover { filter:brightness(1.1); }
+  button:disabled { background:#2b323c; color:var(--dim); cursor:default; }
+  .prog { height:6px; background:#1c222a; border-radius:3px; margin:18px 0 10px; overflow:hidden; }
+  .prog div { height:100%; width:0; background:var(--acc); transition:width .4s; }
+  .log { height:180px; overflow:auto; background:#0a0c0f; border:1px solid var(--line); border-radius:4px; padding:10px; font-size:12px; line-height:1.6; }
+  .log .ok { color:var(--ok); } .log .error { color:var(--acc); } .log .done { color:var(--ok); font-weight:bold; } .log .info { color:var(--text); }
+  .log .info::before, .log .ok::before, .log .error::before, .log .done::before { content:"> "; color:var(--dim); }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; topcraft-installer.exe</div>
+  <div class="head">
+    <img src="/icon.png" alt="">
+    <div>
+      <h1>TOPCRAFT <span>// DEADLOCK</span></h1>
+      <div class="sub">Instalador del modpack para SKlauncher · Forge 1.20.1</div>
+    </div>
+  </div>
+  <div class="body">
+    <div class="note">Cerrá SKlauncher antes de instalar.</div>
+    <button id="go">INSTALAR</button>
+    <div id="state" class="hidden">
+      <div class="prog"><div id="pg"></div></div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div>
+<script>
+  const go = document.getElementById('go'), log = document.getElementById('log'), pg = document.getElementById('pg');
+  let lastInfo = null;
+  function add(e) {
+    document.getElementById('state').classList.remove('hidden');
+    pg.style.width = (e.kind === 'done' ? 100 : Math.round((e.step - (e.kind === 'ok' ? 0 : 1)) / e.total * 100)) + '%';
+    if (e.kind === 'info' && lastInfo && lastInfo.dataset.step == e.step && e.msg.startsWith('Descargando')) {
+      lastInfo.textContent = e.msg;
+    } else {
+      const d = document.createElement('div'); d.className = e.kind; d.textContent = e.msg; d.dataset.step = e.step;
+      log.appendChild(d); lastInfo = e.kind === 'info' ? d : null;
+    }
+    log.scrollTop = log.scrollHeight;
+    if (e.kind === 'done') { go.textContent = 'CERRAR'; go.disabled = false; go.onclick = () => { fetch('/quit'); window.close(); }; }
+    if (e.kind === 'error') { go.textContent = 'REINTENTAR'; go.disabled = false; go.onclick = start; }
+  }
+  function start() { go.disabled = true; go.textContent = 'INSTALANDO…'; log.innerHTML = ''; fetch('/start', {method:'POST'}); }
+  go.onclick = start;
+  new EventSource('/events').onmessage = m => add(JSON.parse(m.data));
+</script>
+</body>
+</html>
