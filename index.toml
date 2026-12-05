@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "TOPCRAFT.lnk"
+hash = "f21a5bc8d25b21b0bb6e32661c191f5b0d5ea2d283f285a38277127161c11020"
+
+[[files]]
 file = "agregar-aventura.ps1"
 hash = "9d9be284b9b27095458cd2fa30a80a9d3d2750bf177c9a85290afdedbd06a087"
 
@@ -68,8 +72,8 @@ hash = "e3dd03e7fec88831974857e2cdded54dd5c5bdcaa3f6d6248c2800e82db4dd41"
 metafile = true
 
 [[files]]
-file = "mods/create.pw.toml"
-hash = "fb5c251cf4997fa65ca043bab7c9ecbd02e108031584a3e26276b77d212de23c"
+file = "mods/coroutil.pw.toml"
+hash = "b2c7739b56ef71f50a86658cfa67375796beafd391c4dbe26a5de8cd92b9b685"
 metafile = true
 
 [[files]]
@@ -168,6 +172,11 @@ hash = "583428d127b24cd72904f4f10a4dc2693286dc92da2fcc922c60fb05d3c7b9dc"
 metafile = true
 
 [[files]]
+file = "mods/irons-lib.pw.toml"
+hash = "6dce06d5283be9d59bdcf6fc23f219f4e6692423d323169f15ad0847997ee4ef"
+metafile = true
+
+[[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
 hash = "6fc7f6ca09b034c81402321a7d8439e4233741d3d04673060e9ab15ca715f668"
 metafile = true
@@ -233,8 +242,8 @@ hash = "2242b76f7c4ee6d7f396a2d1380bee615d78408d00bff5cca38e4df777b18dc5"
 metafile = true
 
 [[files]]
-file = "mods/quark.pw.toml"
-hash = "8df897c0f7831e919aa528c3c1e5239f39439c123d99761230ab2357132bad98"
+file = "mods/playeranimator.pw.toml"
+hash = "765987a78e5d8c782d0da2de99998b43b5907d6c41347d3804045ad109e4a586"
 metafile = true
 
 [[files]]
@@ -330,6 +339,11 @@ metafile = true
 [[files]]
 file = "mods/warp-book.pw.toml"
 hash = "45bc4a1e27523d9551a8f1e7df006fdcbbd4eaa31eebee1ea3bc5def23a40279"
+metafile = true
+
+[[files]]
+file = "mods/what-are-they-up-to.pw.toml"
+hash = "c557d1b26559ef987c229187d2f2705616e78179ce04fa1c96cc3d76a1cdf1b5"
 metafile = true
 
 [[files]]
