@@ -157,11 +157,6 @@ hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
 metafile = true
 
 [[files]]
-file = "mods/idas.pw.toml"
-hash = "d1d2f471ef09edfebf48ee7e52f4586152b5960ed585b87c0fe73a4a6f1bdf3a"
-metafile = true
-
-[[files]]
 file = "mods/integrated-api.pw.toml"
 hash = "a908fe2cad31045ceffbdc0fc3a7f0179faf404383e654def9f16d24316e8012"
 metafile = true
