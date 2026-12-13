@@ -1,0 +1,13 @@
+name = "WATERFrAMES: Multimedia Displays"
+filename = "waterframes-FORGE-mc1.20.1-v3.0.0-alpha.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/eBzFuVTM/versions/HVsIUeRZ/waterframes-FORGE-mc1.20.1-v3.0.0-alpha.2.jar"
+hash-format = "sha512"
+hash = "2cb6bf3d14da63ad42a703840951393b27789ce091cb5d99b179636caea25bbc147fb26116dfa2710e2f650d374ee8d93c33f441caf4cecf4b0c25e5da81d0ba"
+
+[update]
+[update.modrinth]
+mod-id = "eBzFuVTM"
+version = "HVsIUeRZ"
