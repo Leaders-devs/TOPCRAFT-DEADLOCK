@@ -377,6 +377,11 @@ func install(ram int) {
 		return
 	}
 	emit(5, "ok", "Mods descargados")
+	if n, err := applyDefaults(gameDir); err != nil {
+		logLine("No se pudo copiar la configuración por defecto: " + err.Error())
+	} else if n > 0 {
+		emit(5, "ok", "Configuración de video y sonido del pack aplicada (%d archivos)", n)
+	}
 
 	// 6. Perfil de SKlauncher
 	emit(6, "info", "Creando el perfil en el launcher…")
@@ -600,4 +605,49 @@ func main() {
 	}()
 	go openBrowser("http://" + ln.Addr().String() + "/")
 	http.Serve(ln, mux)
+}
+
+// applyDefaults copia config/topcraft/defaults/** a la carpeta del juego (options.txt, shaders, Embeddium…)
+// si todavía no se aplicó esa versión. Es lo mismo que hace el actualizador al abrir el juego, pero acá
+// queda listo desde la instalación, sin depender del launcher. Devuelve cuántos archivos copió.
+func applyDefaults(gameDir string) (int, error) {
+	src := filepath.Join(gameDir, "config", "topcraft", "defaults")
+	if st, err := os.Stat(src); err != nil || !st.IsDir() {
+		return 0, nil
+	}
+	version := "1"
+	if b, err := os.ReadFile(filepath.Join(src, "version.txt")); err == nil && strings.TrimSpace(string(b)) != "" {
+		version = strings.TrimSpace(string(b))
+	}
+	flag := filepath.Join(gameDir, "config", "topcraft", ".defaults-aplicados")
+	if b, err := os.ReadFile(flag); err == nil && strings.TrimSpace(string(b)) == version {
+		return 0, nil
+	}
+	n := 0
+	err := filepath.Walk(src, func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() {
+			return err
+		}
+		rel, err := filepath.Rel(src, path)
+		if err != nil || rel == "version.txt" {
+			return err
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		dst := filepath.Join(gameDir, rel)
+		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+			return err
+		}
+		if err := os.WriteFile(dst, data, 0o644); err != nil {
+			return err
+		}
+		n++
+		return nil
+	})
+	if err != nil {
+		return n, err
+	}
+	return n, os.WriteFile(flag, []byte(version), 0o644)
 }

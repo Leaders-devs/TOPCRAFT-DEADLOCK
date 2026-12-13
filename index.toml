@@ -2,23 +2,23 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/topcraft/defaults/config/embeddium-options.json"
-hash = "239b449588cb60a1be9d555f8b4173daebfecf875ac8d33e24b6a29732857026"
+hash = "137315774c4a5be39d93ec92512f61e12fc01abe6a35afc671db51ea8c80a362"
 
 [[files]]
 file = "config/topcraft/defaults/config/oculus.properties"
-hash = "60aab701281321a9dc4f95b3201c38b38d7de64f0f7d266734e3d9d312e84465"
+hash = "32c47ab4e5aa723f0fc29681354cb6ddafef6bec5bdca85403a3624c88bc73d4"
 
 [[files]]
 file = "config/topcraft/defaults/options.txt"
-hash = "d6926e0b09e57566c497f76314991027e368aece3511ac78dce5437e4b664f93"
+hash = "1c89fee6990e4946649119e9a55d323452ee8c56025a9bcd1052b765bd47c1ca"
 
 [[files]]
 file = "config/topcraft/defaults/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt"
-hash = "0146ff4a298c1431d8fb5557aaef5e1ea414e385502281e7556129406669af2f"
+hash = "75651f856a1a9c77fa45d24f443bd224dafcf9ae854bec99ac47d2ea417bdc14"
 
 [[files]]
 file = "config/topcraft/defaults/version.txt"
-hash = "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
+hash = "7c468f5e59f2871b946e051445493bbcace531d597edbbcc9935e7d02d025114"
 
 [[files]]
 file = "config/topcraft/menu/fondo.gif"
