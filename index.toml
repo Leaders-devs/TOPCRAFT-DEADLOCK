@@ -1,6 +1,16 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/embeddium-options.json"
+hash = "239b449588cb60a1be9d555f8b4173daebfecf875ac8d33e24b6a29732857026"
+preserve = true
+
+[[files]]
+file = "config/oculus.properties"
+hash = "29e2e60d433d57fd249869b324fac799f51f1ba90205ec7c7c280b7c5c5efe93"
+preserve = true
+
+[[files]]
 file = "config/topcraft/menu/fondo.gif"
 hash = "97721583b45c56c7970c38fda5291af064435f0475f4398ef446af45b4c23673"
 
@@ -480,6 +490,11 @@ metafile = true
 file = "mods/yungs-extras.pw.toml"
 hash = "cbc4a42265c7235d95f596f4d03819d868e002c2b175f2f6bd30420416a7cef2"
 metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "d8ca5c49beff64368252665be925209baae0a29ac1908234282b637256992988"
+preserve = true
 
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"
