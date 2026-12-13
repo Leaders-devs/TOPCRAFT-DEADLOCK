@@ -1,0 +1,77 @@
+# Compila el instalador y el actualizador desde el código del repo y los publica en Releases.
+# Uso: pestaña Actions > "Publicar instalador" > Run workflow (poné la versión, ej: v1.1).
+name: Publicar instalador
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión del instalador (ej: v1.1)"
+        required: true
+        default: "v1.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Bajar packwiz-installer (oficial, licencia MIT)
+        run: |
+          mkdir -p installer-src/assets dist
+          curl -fsSL -o installer-src/assets/packwiz-installer-bootstrap.jar https://github.com/packwiz/packwiz-installer-bootstrap/releases/latest/download/packwiz-installer-bootstrap.jar
+          curl -fsSL -o installer-src/assets/packwiz-installer.jar https://github.com/packwiz/packwiz-installer/releases/latest/download/packwiz-installer.jar
+          cp installer-src/icon.png installer-src/assets/icon.png
+
+      - name: Compilar el actualizador (topcraft-updater.jar)
+        run: |
+          mkdir -p build/updater
+          javac --release 17 -d build/updater updater-src/topcraft/UpdaterAgent.java
+          printf 'Premain-Class: topcraft.UpdaterAgent\n' > build/manifest.txt
+          jar cfm installer-src/assets/topcraft-updater.jar build/manifest.txt -C build/updater .
+
+      - name: Compilar el instalador (.exe)
+        working-directory: installer-src
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o ../dist/Instalar-TopCraft.exe .
+
+      - name: Armar el zip de la instalación manual
+        run: |
+          mkdir -p build/manual
+          cp installer-src/assets/topcraft-updater.jar installer-src/assets/packwiz-installer-bootstrap.jar installer-src/assets/packwiz-installer.jar installer-src/assets/icon.png build/manual/
+          cp docs/LEEME-manual.txt build/manual/LEEME.txt
+          (cd build/manual && zip -r ../../dist/TopCraft-manual.zip .)
+
+      - name: Huellas SHA-256
+        working-directory: dist
+        run: sha256sum Instalar-TopCraft.exe TopCraft-manual.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.version }}
+          name: Instalador ${{ inputs.version }}
+          make_latest: true
+          body: |
+            Instrucciones de instalación: https://leaders-devs.github.io/TOPCRAFT-DEADLOCK/
+
+            - **Instalar-TopCraft.exe**: instalador automático (Windows).
+            - **TopCraft-manual.zip**: actualizador para la instalación manual.
+            - **SHA256SUMS.txt**: huellas para verificar las descargas (`Get-FileHash .\Instalar-TopCraft.exe`).
+
+            Compilado por GitHub Actions desde el commit ${{ github.sha }}.
+          files: |
+            dist/Instalar-TopCraft.exe
+            dist/TopCraft-manual.zip
+            dist/SHA256SUMS.txt

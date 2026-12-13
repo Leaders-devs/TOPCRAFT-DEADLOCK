@@ -1,0 +1,6 @@
+Poné acá las capturas con estos nombres (PNG):
+exe-01-smartscreen.png  exe-02-instalador.png  exe-03-listo.png  exe-04-launcher.png
+man-01-carpeta.png  man-02-primera-vez.png
+sk-01-nueva.png  sk-02-ajustes.png
+of-01-forge.png  of-02-instalacion.png  of-03-jvm.png
+Si falta alguna, la pagina muestra un recuadro en su lugar.

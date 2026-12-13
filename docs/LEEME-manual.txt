@@ -1,0 +1,20 @@
+TOPCRAFT - Deadlock Edition · Instalación manual
+================================================
+Guía completa con capturas: https://leaders-devs.github.io/TOPCRAFT-DEADLOCK/#manual
+
+1. Instalá Forge 1.20.1-47.4.29 (en SKlauncher, creando una instalación con Forge; en el launcher
+   oficial, con el instalador de Forge > Install client).
+2. Creá la carpeta  %APPDATA%\.minecraft\modpacks\topcraft-deadlock  y copiá ahí TODOS los archivos
+   de este zip (sueltos, no dentro de otra carpeta).
+3. En el launcher, creá una instalación con:
+   - Versión: Forge 1.20.1-47.4.29
+   - Carpeta del juego: la carpeta del paso 2
+   - Argumentos de Java (JVM), cambiando TU_USUARIO por tu usuario de Windows y 6G por la memoria:
+     -Xmx6G -XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M -javaagent:C:\Users\TU_USUARIO\AppData\Roaming\.minecraft\modpacks\topcraft-deadlock\topcraft-updater.jar
+4. Jugá. La primera vez baja todos los mods; después se actualiza solo cada vez que abrís el juego.
+
+Qué es cada archivo:
+- topcraft-updater.jar: el actualizador de TopCraft (código en updater-src del repo).
+- packwiz-installer-bootstrap.jar y packwiz-installer.jar: el descargador de mods de packwiz (oficial, licencia MIT).
+- icon.png: el ícono del perfil.
+Si algo falla, mirá topcraft-updater.log en la carpeta del paso 2.

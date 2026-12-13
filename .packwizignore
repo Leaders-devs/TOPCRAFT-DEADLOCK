@@ -9,3 +9,5 @@ novedades.txt
 *.lnk
 fallidos*.txt
 packwiz.exe
+.github/
+docs/

@@ -1,5 +1,7 @@
-// Instalador de TOPCRAFT - Deadlock Edition para SKlauncher (Windows).
-// Abre una interfaz local en el navegador, instala Forge, el actualizador y el perfil.
+// Instalador de TOPCRAFT - Deadlock Edition (Windows): sirve para SKlauncher y para el launcher oficial,
+// porque los dos usan el mismo launcher_profiles.json dentro de .minecraft.
+// Abre una interfaz local en el navegador, instala Forge, el actualizador y el perfil. También desinstala.
+// El código está en el repo y GitHub Actions compila el .exe que se publica en Releases.
 package main
 
 import (
@@ -31,6 +33,8 @@ const (
 	forgeVersion = "47.4.29"
 	packURL      = "https://raw.githubusercontent.com/Leaders-devs/TOPCRAFT-DEADLOCK/main/pack.toml"
 	jreURL       = "https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse"
+	installerVer = "1.1"
+	releasesURL  = "https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest"
 	baseJVMArgs  = "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
 )
 
@@ -52,7 +56,7 @@ var (
 	running bool
 )
 
-const totalSteps = 6
+var totalSteps = 6
 
 func emit(step int, kind, format string, a ...any) {
 	e := event{Step: step, Total: totalSteps, Msg: fmt.Sprintf(format, a...), Kind: kind}
@@ -96,6 +100,65 @@ func shortPath(p string) string {
 		return p
 	}
 	return syscall.UTF16ToString(buf[:n])
+}
+
+// totalRAMMB devuelve la memoria física total en MB (0 si no se puede leer).
+func totalRAMMB() int {
+	type memStatusEx struct {
+		Length, MemoryLoad                        uint32
+		TotalPhys, AvailPhys, TotalPageFile       uint64
+		AvailPageFile, TotalVirtual, AvailVirtual uint64
+		AvailExtendedVirtual                      uint64
+	}
+	var m memStatusEx
+	m.Length = uint32(unsafe.Sizeof(m))
+	r, _, _ := syscall.NewLazyDLL("kernel32.dll").NewProc("GlobalMemoryStatusEx").Call(uintptr(unsafe.Pointer(&m)))
+	if r == 0 {
+		return 0
+	}
+	return int(m.TotalPhys >> 20)
+}
+
+// recommendedRAM elige cuánta memoria darle al juego según la de la PC.
+func recommendedRAM(total int) int {
+	switch {
+	case total == 0:
+		return 6144
+	case total <= 8500:
+		return 4096
+	case total <= 12500:
+		return 5120
+	case total <= 17000:
+		return 6144
+	default:
+		return 8192
+	}
+}
+
+func mcDir() string       { return filepath.Join(os.Getenv("APPDATA"), ".minecraft") }
+func gameDirPath() string { return filepath.Join(mcDir(), "modpacks", "topcraft-deadlock") }
+
+// detectLaunchers mira qué launchers parecen estar instalados (los dos usan el mismo launcher_profiles.json).
+func detectLaunchers() []string {
+	var out []string
+	appdata, local := os.Getenv("APPDATA"), os.Getenv("LOCALAPPDATA")
+	if exists(filepath.Join(mcDir(), "sklauncher")) || exists(filepath.Join(appdata, "SKlauncher")) {
+		out = append(out, "SKlauncher")
+	}
+	official := []string{
+		filepath.Join(os.Getenv("ProgramFiles(x86)"), "Minecraft Launcher", "MinecraftLauncher.exe"),
+		filepath.Join(os.Getenv("ProgramFiles"), "Minecraft Launcher", "MinecraftLauncher.exe"),
+		filepath.Join(local, "Packages", "Microsoft.4297127D64EC6_8wekyb3d8bbwe"),
+		filepath.Join(mcDir(), "launcher_accounts_microsoft_store.json"),
+		filepath.Join(mcDir(), "launcher_msa_credentials.bin"),
+	}
+	for _, p := range official {
+		if p != "" && exists(p) {
+			out = append(out, "Launcher oficial")
+			break
+		}
+	}
+	return out
 }
 
 func openBrowser(url string) {
@@ -192,6 +255,8 @@ func findJava(mcDir, gameDir string) string {
 	cands := []string{
 		filepath.Join(mcDir, "runtime", "java-runtime-gamma", "windows-x64", "java-runtime-gamma", "bin", "javaw.exe"),
 		filepath.Join(mcDir, "runtime", "java-runtime-gamma", "bin", "javaw.exe"),
+		filepath.Join(os.Getenv("LOCALAPPDATA"), "Packages", "Microsoft.4297127D64EC6_8wekyb3d8bbwe", "LocalCache", "Local",
+			"runtime", "java-runtime-gamma", "windows-x64", "java-runtime-gamma", "bin", "javaw.exe"),
 	}
 	if m, _ := filepath.Glob(filepath.Join(gameDir, "jre", "*", "bin", "javaw.exe")); len(m) > 0 {
 		cands = append(cands, m...)
@@ -204,7 +269,10 @@ func findJava(mcDir, gameDir string) string {
 	return ""
 }
 
-func install() {
+func install(ram int) {
+	if ram < 2048 || ram > 32768 {
+		ram = recommendedRAM(totalRAMMB())
+	}
 	defer func() {
 		mu.Lock()
 		running = false
@@ -216,8 +284,7 @@ func install() {
 	}
 
 	// 1. .minecraft
-	appdata := os.Getenv("APPDATA")
-	mcDir := filepath.Join(appdata, ".minecraft")
+	mcDir := mcDir()
 	emit(1, "info", "Buscando Minecraft en %s", mcDir)
 	if err := os.MkdirAll(mcDir, 0o755); err != nil {
 		fail(1, err)
@@ -228,7 +295,7 @@ func install() {
 	if !exists(profPath) {
 		os.WriteFile(profPath, []byte(`{"profiles":{},"settings":{},"version":3}`), 0o644)
 	}
-	gameDir := filepath.Join(mcDir, "modpacks", "topcraft-deadlock")
+	gameDir := gameDirPath()
 	if err := os.MkdirAll(gameDir, 0o755); err != nil {
 		fail(1, err)
 		return
@@ -349,8 +416,8 @@ func install() {
 		"type":          "custom",
 		"gameDir":       gameDir,
 		"lastVersionId": forgeID,
-		"memoryMax":     6144,
-		"javaArgs":      baseJVMArgs + " -javaagent:" + agent,
+		"memoryMax":     ram,
+		"javaArgs":      fmt.Sprintf("-Xmx%dM %s -javaagent:%s", ram, baseJVMArgs, agent),
 		"icon":          "data:image/png;base64," + base64.StdEncoding.EncodeToString(icon),
 		"resolution":    map[string]any{"width": 1280, "height": 720, "fullscreen": false},
 		"created":       created,
@@ -363,8 +430,66 @@ func install() {
 		fail(6, err)
 		return
 	}
-	emit(6, "ok", "Perfil \"%s\" creado", packName)
-	emit(6, "done", "¡Listo! Abrí SKlauncher, elegí TOPCRAFT - Deadlock Edition y jugá. Las actualizaciones se bajan solas al abrir el juego.")
+	emit(6, "ok", "Perfil \"%s\" creado con %d GB de memoria", packName, ram/1024)
+	launcher := "tu launcher"
+	if l := detectLaunchers(); len(l) == 1 {
+		launcher = l[0]
+	} else if len(l) > 1 {
+		launcher = strings.Join(l, " o el ")
+	}
+	emit(6, "done", "¡Listo! Abrí %s, elegí TOPCRAFT - Deadlock Edition y jugá. Las actualizaciones se bajan solas al abrir el juego.", launcher)
+}
+
+// ---------- desinstalar ----------
+
+func uninstall(keepWorlds bool) {
+	defer func() {
+		mu.Lock()
+		running = false
+		mu.Unlock()
+	}()
+	totalSteps = 2
+	gameDir := gameDirPath()
+	profPath := filepath.Join(mcDir(), "launcher_profiles.json")
+
+	emit(1, "info", "Quitando el perfil del launcher…")
+	if raw, err := os.ReadFile(profPath); err == nil {
+		var doc map[string]any
+		if json.Unmarshal(raw, &doc) == nil {
+			os.WriteFile(profPath+".topcraft-backup", raw, 0o644)
+			profiles, _ := doc["profiles"].(map[string]any)
+			for k, v := range profiles {
+				m, _ := v.(map[string]any)
+				gd, _ := m["gameDir"].(string)
+				if k == profileID || strings.EqualFold(filepath.Clean(gd), filepath.Clean(gameDir)) {
+					delete(profiles, k)
+				}
+			}
+			if sel, _ := doc["selectedProfile"].(string); sel != "" && profiles[sel] == nil {
+				delete(doc, "selectedProfile")
+			}
+			pretty, _ := json.MarshalIndent(doc, "", "  ")
+			os.WriteFile(profPath, pretty, 0o644)
+		}
+	}
+	emit(1, "ok", "Perfil quitado")
+
+	emit(2, "info", "Borrando archivos del pack…")
+	entries, _ := os.ReadDir(gameDir)
+	for _, e := range entries {
+		n := strings.ToLower(e.Name())
+		if keepWorlds && (n == "saves" || n == "screenshots") {
+			continue
+		}
+		os.RemoveAll(filepath.Join(gameDir, e.Name()))
+	}
+	if !keepWorlds {
+		os.Remove(gameDir)
+		emit(2, "ok", "Carpeta borrada: %s", gameDir)
+	} else {
+		emit(2, "ok", "Se conservaron tus mundos y capturas en %s", gameDir)
+	}
+	emit(2, "done", "TOPCRAFT quedó desinstalado. Forge y tu Minecraft normal no se tocaron.")
 }
 
 // ---------- servidor de la interfaz ----------
@@ -385,12 +510,40 @@ func main() {
 		w.Header().Set("Content-Type", "image/png")
 		w.Write(b)
 	})
+	mux.HandleFunc("/info", func(w http.ResponseWriter, r *http.Request) {
+		total := totalRAMMB()
+		installed := exists(filepath.Join(gameDirPath(), "topcraft-updater.jar"))
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{
+			"version": installerVer, "launchers": detectLaunchers(), "ramTotal": total,
+			"ramRecommended": recommendedRAM(total), "installed": installed, "gameDir": gameDirPath(), "releases": releasesURL,
+		})
+	})
 	mux.HandleFunc("/start", func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			Ram int `json:"ram"`
+		}
+		json.NewDecoder(r.Body).Decode(&req)
 		mu.Lock()
 		if !running {
 			running = true
 			history = nil
-			go install()
+			totalSteps = 6
+			go install(req.Ram)
+		}
+		mu.Unlock()
+		w.WriteHeader(204)
+	})
+	mux.HandleFunc("/uninstall", func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			KeepWorlds bool `json:"keepWorlds"`
+		}
+		json.NewDecoder(r.Body).Decode(&req)
+		mu.Lock()
+		if !running {
+			running = true
+			history = nil
+			go uninstall(req.KeepWorlds)
 		}
 		mu.Unlock()
 		w.WriteHeader(204)
