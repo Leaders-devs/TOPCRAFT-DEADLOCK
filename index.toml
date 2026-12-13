@@ -1,14 +1,24 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/embeddium-options.json"
+file = "config/topcraft/defaults/config/embeddium-options.json"
 hash = "239b449588cb60a1be9d555f8b4173daebfecf875ac8d33e24b6a29732857026"
-preserve = true
 
 [[files]]
-file = "config/oculus.properties"
-hash = "29e2e60d433d57fd249869b324fac799f51f1ba90205ec7c7c280b7c5c5efe93"
-preserve = true
+file = "config/topcraft/defaults/config/oculus.properties"
+hash = "60aab701281321a9dc4f95b3201c38b38d7de64f0f7d266734e3d9d312e84465"
+
+[[files]]
+file = "config/topcraft/defaults/options.txt"
+hash = "d6926e0b09e57566c497f76314991027e368aece3511ac78dce5437e4b664f93"
+
+[[files]]
+file = "config/topcraft/defaults/shaderpacks/ComplementaryReimagined_r5.10.1.zip.txt"
+hash = "0146ff4a298c1431d8fb5557aaef5e1ea414e385502281e7556129406669af2f"
+
+[[files]]
+file = "config/topcraft/defaults/version.txt"
+hash = "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
 
 [[files]]
 file = "config/topcraft/menu/fondo.gif"
@@ -389,7 +399,7 @@ metafile = true
 
 [[files]]
 file = "mods/topcraft.jar"
-hash = "80fb156f2d337eaf4fe1ada5b8975a1bbc222965ddd7ab4aedff5f1fa2588e18"
+hash = "341d78cbcbccf365f6640babe5d5dfaf9cdb659a3ff291b31a4d79e6cefe52fb"
 
 [[files]]
 file = "mods/towns-and-towers.pw.toml"
@@ -490,11 +500,6 @@ metafile = true
 file = "mods/yungs-extras.pw.toml"
 hash = "cbc4a42265c7235d95f596f4d03819d868e002c2b175f2f6bd30420416a7cef2"
 metafile = true
-
-[[files]]
-file = "options.txt"
-hash = "d8ca5c49beff64368252665be925209baae0a29ac1908234282b637256992988"
-preserve = true
 
 [[files]]
 file = "shaderpacks/complementary-reimagined.pw.toml"

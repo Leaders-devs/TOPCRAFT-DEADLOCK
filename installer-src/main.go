@@ -33,7 +33,7 @@ const (
 	forgeVersion = "47.4.29"
 	packURL      = "https://raw.githubusercontent.com/Leaders-devs/TOPCRAFT-DEADLOCK/main/pack.toml"
 	jreURL       = "https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse"
-	installerVer = "1.3"
+	installerVer = "1.4"
 	releasesURL  = "https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest"
 	baseJVMArgs  = "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
 )
@@ -123,13 +123,14 @@ func totalRAMMB() int {
 func recommendedRAM(total int) int {
 	switch {
 	case total == 0:
-		return 6144
+		return 5120
 	case total <= 8500:
 		return 4096
 	case total <= 12500:
 		return 5120
 	case total <= 17000:
-		return 6144
+		// 16 GB: con 6 GB el juego se quedaba sin memoria nativa (shaders + videos + mundo LAN)
+		return 5120
 	default:
 		return 8192
 	}

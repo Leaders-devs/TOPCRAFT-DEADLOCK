@@ -11,8 +11,11 @@ $mod  = Join-Path (Split-Path $repo -Parent) 'mod'
 if (-not $SinCompilar) {
     Write-Host 'Compilando el mod...' -ForegroundColor Cyan
     Push-Location $mod
+    # Gradle escribe los avisos de Java por stderr; con 'Stop' PowerShell los toma como error y corta.
+    $ErrorActionPreference = 'Continue'
     & .\gradlew.bat build --stacktrace *> build-log.txt
     $ok = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = 'Stop'
     Pop-Location
     if (-not $ok) { Write-Host 'Fallo la compilacion. Mira mod\build-log.txt' -ForegroundColor Red; exit 1 }
 }
@@ -45,6 +48,4 @@ if (Test-Path $inst) {
 Push-Location $repo
 & .\packwiz.exe refresh
 Pop-Location
-# Vuelve a marcar la config de video/sonido como "preservar" (no pisa lo que cambie cada jugador)
-if (Test-Path (Join-Path $repo 'copiar-config.ps1')) { & (Join-Path $repo 'copiar-config.ps1') -SoloMarcar }
 Write-Host 'Listo. Ahora hace commit + push en GitHub Desktop.' -ForegroundColor Green

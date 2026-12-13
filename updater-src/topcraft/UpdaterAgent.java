@@ -10,7 +10,10 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * TopCraft Updater: agente Java que corre antes de que Forge cargue los mods.
- * Ejecuta packwiz-installer-bootstrap para sincronizar la carpeta del juego con el repo.
+ * 1. Ejecuta packwiz-installer-bootstrap para sincronizar la carpeta del juego con el repo.
+ * 2. La primera vez, copia la configuración por defecto (config/topcraft/defaults/...) a su lugar:
+ *    options.txt (video, sonido, teclas), config de Embeddium, shader, etc. Después no la vuelve a tocar,
+ *    así cada jugador puede cambiar lo que quiera.
  * Si algo falla, el juego arranca igual con lo que ya tiene.
  */
 public final class UpdaterAgent {
@@ -30,6 +33,34 @@ public final class UpdaterAgent {
             }
         }
         return fallback;
+    }
+
+    /**
+     * Copia config/topcraft/defaults/** a la carpeta del juego una sola vez (la primera vez que se juega,
+     * o cuando el admin sube la "version" en config/topcraft/defaults/version.txt).
+     * Esa primera vez pisa lo que haya, porque el launcher a veces crea un options.txt vacío antes.
+     */
+    static void applyDefaults(File gameDir, PrintWriter log) throws java.io.IOException {
+        java.nio.file.Path root = gameDir.toPath();
+        java.nio.file.Path src = root.resolve("config/topcraft/defaults");
+        if (!java.nio.file.Files.isDirectory(src)) return;
+        java.nio.file.Path verFile = src.resolve("version.txt");
+        String version = java.nio.file.Files.isRegularFile(verFile) ? java.nio.file.Files.readString(verFile).trim() : "1";
+        java.nio.file.Path flag = root.resolve("config/topcraft/.defaults-aplicados");
+        if (java.nio.file.Files.isRegularFile(flag) && java.nio.file.Files.readString(flag).trim().equals(version)) return;
+        int n = 0;
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(src)) {
+            for (java.nio.file.Path f : (Iterable<java.nio.file.Path>) walk.filter(java.nio.file.Files::isRegularFile)::iterator) {
+                java.nio.file.Path rel = src.relativize(f);
+                if (rel.toString().equals("version.txt")) continue;
+                java.nio.file.Path dst = root.resolve(rel.toString());
+                java.nio.file.Files.createDirectories(dst.getParent());
+                java.nio.file.Files.copy(f, dst, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                n++;
+            }
+        }
+        java.nio.file.Files.writeString(flag, version);
+        if (log != null) log.println("Configuración por defecto aplicada (" + n + " archivos, versión " + version + ").");
     }
 
     public static void premain(String args, Instrumentation inst) {
@@ -93,6 +124,11 @@ public final class UpdaterAgent {
             }
         } catch (Throwable t) {
             if (log != null) { log.println("Error: " + t); t.printStackTrace(log); }
+        }
+        try {
+            if (gameDir != null) applyDefaults(gameDir, log);
+        } catch (Throwable t) {
+            if (log != null) { log.println("Error copiando la configuración por defecto: " + t); }
         } finally {
             if (log != null) log.close();
         }
