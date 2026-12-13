@@ -1,8 +1,26 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/topcraft/menu/fondo.gif"
+hash = "97721583b45c56c7970c38fda5291af064435f0475f4398ef446af45b4c23673"
+
+[[files]]
+file = "config/topcraft/sonidos/LEEME.txt"
+hash = "ae4aeed759be8dfad4cd447fc25512b038b866a1fcf62e90d104f874fa41906c"
+
+[[files]]
+file = "mods/ad-astra.pw.toml"
+hash = "d94f5fd662671e6f6f4bda5d89234aded7461a8a90d9f9fe3d5b8a7f17c25b54"
+metafile = true
+
+[[files]]
 file = "mods/ai-improvements.pw.toml"
 hash = "a2c8b09b27514ebbf069afb6b28e5adb643c333dda0668b118e54bd949910ec5"
+metafile = true
+
+[[files]]
+file = "mods/alexs-caves.pw.toml"
+hash = "0cbc4b2c6b58b7a94f030ae84f18057e5dc78a17bad429f40b8884926a6ab233"
 metafile = true
 
 [[files]]
@@ -26,6 +44,11 @@ hash = "f2cfd748f6563a086f3194561b54e02728d26d1d53584fbb5ca0901baa4c229e"
 metafile = true
 
 [[files]]
+file = "mods/blood-magic.pw.toml"
+hash = "63aab7e879e8608e55706524f0928fe9c65b431d78ce513e6077405af2c3c8b7"
+metafile = true
+
+[[files]]
 file = "mods/bosses-of-mass-destruction-forge.pw.toml"
 hash = "a748351943c09e8cb6e90e56b7419c9420d76072c822a2c8c7b0f7f6f636648c"
 metafile = true
@@ -33,6 +56,11 @@ metafile = true
 [[files]]
 file = "mods/botania.pw.toml"
 hash = "ff2aa5045d98d0303e288dd37a1613c6376d8cfe2c829219e6e7283fb86008bb"
+metafile = true
+
+[[files]]
+file = "mods/botarium.pw.toml"
+hash = "440a806e54d48cd4c5ef447ff8f1a6cd9a99d53d02ab90d50204be9b31c2f30d"
 metafile = true
 
 [[files]]
@@ -66,6 +94,11 @@ hash = "903352ffbd84d4b95fed905893f4715d9c3f88ec9fff6fb06f6e359e0b839dc3"
 metafile = true
 
 [[files]]
+file = "mods/cognition.pw.toml"
+hash = "1d5a7ab815f78ea57481a8fa04d3006393b7c3bdc89e9e3da8148aa0e1b8a05d"
+metafile = true
+
+[[files]]
 file = "mods/coroutil.pw.toml"
 hash = "b2c7739b56ef71f50a86658cfa67375796beafd391c4dbe26a5de8cd92b9b685"
 metafile = true
@@ -91,23 +124,18 @@ hash = "f92b1de448bacea6a7284be87a8f255f0b6ea9157d3ea031920c8f95d21792f2"
 metafile = true
 
 [[files]]
-file = "mods/easy-npc-config-ui.pw.toml"
-hash = "e9c67c0f67887e7a69fec7ba481ca6f01456e12f86dd7887b07cbd89ca41d4cb"
-metafile = true
-
-[[files]]
-file = "mods/easy-npc-core.pw.toml"
-hash = "61094340636b3037f327b74bb4ee5e1e03a85fcb16ddd05189f3c5169fdbe5f3"
-metafile = true
-
-[[files]]
-file = "mods/easy-npc.pw.toml"
-hash = "7ee9caff7d325c8436bf42663905d88c44eb2e8dc2d384f79d11f3d6e606d95c"
-metafile = true
-
-[[files]]
 file = "mods/embeddium.pw.toml"
 hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
+metafile = true
+
+[[files]]
+file = "mods/end-remastered-promax.pw.toml"
+hash = "cb6bdcdc26e363ec50c6a06e638a8e3271976ce8d6adf4e937a3e0e322cce070"
+metafile = true
+
+[[files]]
+file = "mods/endrem.pw.toml"
+hash = "cf8b399763d0fc62822c3b1e3a7f9aee6b033dcaddc3cef4bfc33b4f52f2ba7c"
 metafile = true
 
 [[files]]
@@ -261,6 +289,16 @@ hash = "ac309378909ec0721542e02053438c8b010fd2451a1b0a930a35b32bb7c2f5d0"
 metafile = true
 
 [[files]]
+file = "mods/resourceful-config.pw.toml"
+hash = "b85e8417e797be3fdae046c487eeda8f54cdc88f3f20e462e0e229f8dd734214"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "5c07edd0c8fe82e85efd6c027476ba54cf98291526803b74614c3436292e4ab6"
+metafile = true
+
+[[files]]
 file = "mods/shatterbyte-lib.pw.toml"
 hash = "cf7a74f1dc2b92c23430582584f52ed813e989ca924df89b7c80e47abed59fbc"
 metafile = true
@@ -336,17 +374,12 @@ hash = "3b61fcf1c80cfdd79282be71ddfa9cce02fc13f8d87a760db455e2a97b801f40"
 metafile = true
 
 [[files]]
-file = "mods/topcraft-1.0.jar"
-hash = "0bdb998c4e0a7642ae7ce6787fcf742b57f18d9e598135f78f78f33cd9440111"
+file = "mods/topcraft.jar"
+hash = "a7bb77c77e1062e59e5c27bc931736296ddc1e1175dfed4429d1f8f887f6825d"
 
 [[files]]
 file = "mods/towns-and-towers.pw.toml"
 hash = "7b7108d879e1e1c141b24d0d8fa268a6bbcd5c227875d156fcc62c3beec55f63"
-metafile = true
-
-[[files]]
-file = "mods/warp-book.pw.toml"
-hash = "45bc4a1e27523d9551a8f1e7df006fdcbbd4eaa31eebee1ea3bc5def23a40279"
 metafile = true
 
 [[files]]

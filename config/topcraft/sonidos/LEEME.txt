@@ -1,0 +1,28 @@
+SONIDOS PROPIOS DE TOPCRAFT
+===========================
+Poné acá archivos .ogg (Ogg Vorbis) con el nombre exacto del sonido que querés reemplazar.
+Si un archivo no está, suena el que trae el mod. Después de cambiar algo: F3+T en el juego o reiniciar.
+
+Formato: .ogg Vorbis, MONO (si es estéreo no se escucha la distancia), 44100 Hz.
+Convertir con Audacity (Exportar > OGG) o con:  ffmpeg -i entrada.mp3 -ac 1 -ar 44100 -c:a libvorbis -q:a 5 death.ogg
+Nombres en minúscula, sin espacios ni tildes.
+
+Sonidos del mod:
+  death.ogg           Muerte definitiva de un jugador (suena para todos)
+  life_lost.ogg       Alguien perdió una vida
+  heartbeat.ogg       Latido cuando te queda poca vida
+  revive.ogg          Revivir a un jugador en el altar
+  day_change.ogg      Empieza un día nuevo del server
+  roulette_tick.ogg   Cada paso de la ruleta de eventos (muy corto)
+  roulette_win.ogg    La ruleta elige un evento
+  event_alarm.ogg     Alarma de evento o de cambio de PvP
+  totem_save.ogg      Te salva un tótem del mod
+  team_join.ogg       Alguien entra a tu equipo
+  zap_chain.ogg       Rayo en cadena
+  rifle_shot.ogg      Disparo del rifle TrueRMS
+  hammer_slam.ogg     Golpe del martillo
+
+Sonidos de Minecraft: van en la carpeta "minecraft" con la misma ruta que en el juego, por ejemplo
+  minecraft/damage/hit1.ogg             (daño al jugador; también hay hit2 y hit3)
+  minecraft/random/levelup.ogg          (subir de nivel)
+Ojo: si Minecraft usa varias variantes (hit1, hit2...), reemplazá cada una con su nombre.

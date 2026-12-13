@@ -1,0 +1,13 @@
+name = "Cognition"
+filename = "Cognition-v2.4.12-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9GdSY2FZ/versions/UFKszA5B/Cognition-v2.4.12-1.20.1.jar"
+hash-format = "sha512"
+hash = "98dd684e9edb608273e75f9314a2d7370d9e0b5708b2ba01ae7d7ef5e542197d3811d84212c31fbf1e96209a32fac6ee5cef840d32a6cd312e67695cdcbfedf9"
+
+[update]
+[update.modrinth]
+mod-id = "9GdSY2FZ"
+version = "UFKszA5B"

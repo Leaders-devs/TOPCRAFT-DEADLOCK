@@ -1,0 +1,13 @@
+name = "End Remastered ProMax"
+filename = "end_remastered_promax-1.1.1-xian.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/9bIWo80j/versions/rSUW35mh/end_remastered_promax-1.1.1-xian.jar"
+hash-format = "sha512"
+hash = "89d66403835ff4ed14f5b5b0ae57040cea1180c8c9b704a8dae9d2719953c1382e2b786251b71420036243dcc54c41238afc96bab3810a28c2165ee5fb718bfc"
+
+[update]
+[update.modrinth]
+mod-id = "9bIWo80j"
+version = "rSUW35mh"
