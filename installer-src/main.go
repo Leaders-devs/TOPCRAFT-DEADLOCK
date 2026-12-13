@@ -33,10 +33,12 @@ const (
 	forgeVersion = "47.4.29"
 	packURL      = "https://raw.githubusercontent.com/Leaders-devs/TOPCRAFT-DEADLOCK/main/pack.toml"
 	jreURL       = "https://api.adoptium.net/v3/binary/latest/17/ga/windows/x64/jre/hotspot/normal/eclipse"
-	installerVer = "1.4"
 	releasesURL  = "https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest"
 	baseJVMArgs  = "-XX:+UnlockExperimentalVMOptions -XX:+UseG1GC -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M"
 )
+
+// installerVer lo pone el workflow con la versión del release (-ldflags -X); "dev" si se compila a mano.
+var installerVer = "dev"
 
 var forgeID = mcVersion + "-forge-" + forgeVersion
 

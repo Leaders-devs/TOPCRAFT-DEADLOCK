@@ -44,7 +44,7 @@ jobs:
 
       - name: Compilar el instalador (.exe)
         working-directory: installer-src
-        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o ../dist/Instalar-TopCraft.exe .
+        run: V="${{ inputs.version }}"; GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w -X main.installerVer=${V#v}" -o ../dist/Instalar-TopCraft.exe .
 
       - name: Armar el zip de la instalación manual
         run: |
