@@ -1,4 +1,4 @@
-# Publica el mod TOPCRAFT en el pack: compila, copia el jar a mods/ y actualiza el indice de packwiz.
+﻿# Publica el mod TOPCRAFT en el pack: compila, copia el jar a mods/ y actualiza el indice de packwiz.
 # Uso:   .\publicar-mod.ps1                      (compila y publica)
 #        .\publicar-mod.ps1 -Nota "Texto nuevo"  (ademas agrega una linea a novedades.txt)
 #        .\publicar-mod.ps1 -SinCompilar         (usa el jar que ya esta en build\libs)
@@ -45,4 +45,6 @@ if (Test-Path $inst) {
 Push-Location $repo
 & .\packwiz.exe refresh
 Pop-Location
+# Vuelve a marcar la config de video/sonido como "preservar" (no pisa lo que cambie cada jugador)
+if (Test-Path (Join-Path $repo 'copiar-config.ps1')) { & (Join-Path $repo 'copiar-config.ps1') -SoloMarcar }
 Write-Host 'Listo. Ahora hace commit + push en GitHub Desktop.' -ForegroundColor Green
