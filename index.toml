@@ -392,6 +392,11 @@ hash = "e8c4aeb3c4fe3ddc12ac0d4d524d7f13268150595e2bf88c3e47c1fb6421bd8f"
 metafile = true
 
 [[files]]
+file = "mods/watermedia-binaries.pw.toml"
+hash = "19d60abf72f00720fea47bf86b787e4f5a586fbd161793f1a9dd993d6243892f"
+metafile = true
+
+[[files]]
 file = "mods/watermedia.pw.toml"
 hash = "b9b478884d88d6d7b3075352e1be08346bdb4006733207e5b2bde598ac5cd432"
 metafile = true
