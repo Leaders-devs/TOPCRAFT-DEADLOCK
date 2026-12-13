@@ -40,8 +40,25 @@ h1 span{color:var(--pink)}
 .opt p{margin:0;color:var(--dim);font-size:13px}
 .opt .badge{display:inline-block;margin-top:10px;font-size:11px;border:1px solid var(--ok);color:var(--ok);padding:2px 8px}
 
+/* ---------- vistas */
+.view{display:none}.view.on{display:block}.hero.view.on{display:flex}
+.topbar{display:none;position:sticky;top:0;z-index:5;background:rgba(11,8,22,.94);border-bottom:2px solid var(--pink);backdrop-filter:blur(4px)}
+.topbar.on{display:block}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.topbar img{width:36px;height:36px;image-rendering:pixelated;border:2px solid var(--gold)}
+.topbar .t{font-size:11px;flex:1}.topbar .t span{color:var(--pink)}
+.back{background:none;border:1px solid var(--line);color:var(--text);font:inherit;padding:6px 12px;cursor:pointer;text-decoration:none}
+.back:hover{border-color:var(--pink)}
+.faqlink{display:inline-block;margin-top:22px;color:var(--dim);font-size:13px}
+.faqlink a{color:var(--gold)}
+details.hl{border:2px solid var(--gold);box-shadow:5px 5px 0 #000}
+details.hl summary{color:var(--gold)}
+details.hl ul{margin:10px 0 0;padding-left:18px;color:var(--dim)}
+details.hl li{margin-bottom:6px;text-align:justify}
+.next{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+
 /* ---------- secciones */
-section{padding:70px 0 20px}
+section{padding:40px 0 20px}
 h2{font-size:clamp(14px,2.2vw,20px);color:var(--gold);margin:0 0 6px}
 .lead{color:var(--dim);margin:0 0 26px;max-width:760px;text-align:justify}
 .dl{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 30px}
@@ -89,7 +106,12 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;colo
 </head>
 <body>
 
-<header class="hero">
+<div class="topbar" id="topbar"><div class="wrap">
+  <img src="img/logo.png" alt=""><div class="t px">TOPCRAFT <span>// DEADLOCK</span></div>
+  <a class="back" href="#">← Volver</a>
+</div></div>
+
+<header class="hero view" data-view="inicio">
   <div class="bgimg"></div>
   <div class="wrap">
     <img class="logo" src="img/logo.png" alt="Logo de TOPCRAFT">
@@ -101,18 +123,19 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;colo
       <a class="opt" href="#instalador"><h3 class="px">Instalador</h3><p>Un .exe que hace todo: Java, Forge, mods y el perfil del launcher.</p><span class="badge">Recomendado · 2 minutos</span></a>
       <a class="opt" href="#manual"><h3 class="px">Manual</h3><p>Paso a paso con las herramientas oficiales. Para SKlauncher o el launcher oficial.</p><span class="badge">Unos 10 minutos</span></a>
     </div>
+    <div class="faqlink">¿Dudas? <a href="#ayuda">¿Es seguro? y otras preguntas</a></div>
   </div>
 </header>
 
 <main class="wrap">
 
 <!-- ================================================================ INSTALADOR -->
-<section id="instalador" class="reveal">
+<section id="instalador" class="view" data-view="instalador">
   <h2 class="px">Opción 1 · Instalador</h2>
   <p class="lead">Sirve para SKlauncher y para el launcher oficial de Minecraft: los dos leen los perfiles del mismo lugar. Si ya lo tenías instalado, volver a abrirlo lo repara y también trae el botón para desinstalar.</p>
   <div class="dl">
     <a class="btn" id="dlExe" href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/Instalar-TopCraft.exe">⬇ Descargar instalador <small>Windows · .exe</small></a>
-    <a class="btn alt" href="#confianza">¿Es seguro?</a>
+    <a class="btn alt" href="#ayuda">¿Es seguro?</a>
   </div>
   <div class="steps">
     <div class="step">
@@ -137,10 +160,11 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;colo
       <div class="shot" data-img="exe-04-launcher.png" data-alt="Launcher con el perfil TOPCRAFT seleccionado"></div>
     </div>
   </div>
+  <div class="next"><a class="btn alt" href="#ayuda">Preguntas y problemas</a><a class="btn alt" href="#manual">Prefiero la instalación manual</a></div>
 </section>
 
 <!-- ================================================================ MANUAL -->
-<section id="manual" class="reveal">
+<section id="manual" class="view" data-view="manual">
   <h2 class="px">Opción 2 · Manual</h2>
   <p class="lead">Hacés todo vos con herramientas oficiales. Lo único nuestro es el actualizador (<code>topcraft-updater.jar</code>), que se engancha al abrir el juego para bajar los mods y sus cambios; su código está en el repo. Si no lo querés, ver la pregunta del final.</p>
   <div class="dl">
@@ -223,29 +247,30 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;colo
       </div>
     </div>
   </div>
-</section>
-
-<!-- ================================================================ CONFIANZA -->
-<section id="confianza" class="reveal">
-  <h2 class="px">¿Es seguro?</h2>
-  <p class="lead">Entendemos que no te guste ejecutar un .exe que te pasó un amigo. Por eso:</p>
-  <div class="trust">
-    <div><h4>El código está a la vista</h4><p>El instalador (<a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/tree/main/installer-src">installer-src</a>) y el actualizador (<a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/tree/main/updater-src">updater-src</a>) están en el repo. Son cortos y están comentados en castellano.</p></div>
-    <div><h4>Lo compila GitHub, no nosotros</h4><p>El .exe de la descarga lo arma <a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/actions">GitHub Actions</a> a partir de ese código. Nadie lo sube a mano desde su PC.</p></div>
-    <div><h4>Podés verificarlo</h4><p>Cada versión publica <a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. En PowerShell, en la carpeta de descargas: <code>Get-FileHash .\Instalar-TopCraft.exe</code>. Tiene que dar el mismo número.</p></div>
-    <div><h4>Qué toca en tu PC</h4><p>Solo <code>.minecraft\modpacks\topcraft-deadlock</code>, Forge en <code>.minecraft\versions</code> y una entrada nueva en los perfiles del launcher (antes guarda una copia). No pide permisos de administrador.</p></div>
-  </div>
+  <div class="next"><a class="btn alt" href="#ayuda">Preguntas y problemas</a><a class="btn alt" href="#instalador">Mejor uso el instalador</a></div>
 </section>
 
 <!-- ================================================================ PREGUNTAS -->
-<section id="ayuda" class="reveal">
+<section id="ayuda" class="view" data-view="ayuda">
   <h2 class="px">Preguntas y problemas</h2>
+  <p class="lead">Si no está tu duda, preguntale a Ulises por el grupo.</p>
+  <details class="hl" open><summary>¿Es seguro el instalador?</summary>
+    <ul>
+      <li><b>El código está a la vista:</b> el instalador (<a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/tree/main/installer-src">installer-src</a>) y el actualizador (<a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/tree/main/updater-src">updater-src</a>) están en el repo, son cortos y están comentados en castellano.</li>
+      <li><b>Lo compila GitHub, no nosotros:</b> el .exe lo arma <a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/actions">GitHub Actions</a> a partir de ese código; nadie lo sube a mano desde su PC.</li>
+      <li><b>Podés verificarlo:</b> cada versión publica <a href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>. En PowerShell, en tu carpeta de descargas, corré <code>Get-FileHash .\Instalar-TopCraft.exe</code>: tiene que dar el mismo número.</li>
+      <li><b>Qué toca:</b> solo <code>.minecraft\modpacks\topcraft-deadlock</code>, Forge en <code>.minecraft\versions</code> y una entrada en los perfiles del launcher (antes guarda una copia). No pide permisos de administrador.</li>
+      <li><b>¿Por qué el cartel azul de Windows?</b> Porque el archivo no está firmado: firmarlo cuesta más de 100 dólares por año. Si igual no te convence, usá la <a href="#manual">instalación manual</a>.</li>
+    </ul>
+  </details>
+  <details><summary>¿No se puede instalar directo desde esta página?</summary><p>No. Una página web no puede escribir en tu carpeta de Minecraft ni ejecutar el instalador de Forge. La ventana que abre el instalador parece una página, pero el que hace el trabajo es el programa que corre en tu PC.</p></details>
   <details><summary>¿Cómo se actualiza el pack?</summary><p>Solo. Al apretar Jugar, antes de que cargue Forge, el actualizador compara tu carpeta con el repo y baja lo nuevo. Si no hay internet o algo falla, el juego arranca igual con lo que ya tenías.</p></details>
   <details><summary>No se actualizó / quiero ver qué pasó</summary><p>Mirá <code>topcraft-updater.log</code> y <code>topcraft-updater-detalle.log</code> dentro de <code>%APPDATA%\.minecraft\modpacks\topcraft-deadlock</code> y pasáselos a Ulises.</p></details>
   <details><summary>El juego se cierra o va lento</summary><p>Casi siempre es memoria. Con 8 GB de RAM en la PC dale 4 GB al juego; con 16 GB, 6 GB. Más de 8 GB no ayuda. En el instalador se cambia volviéndolo a abrir; a mano, cambiando el <code>-Xmx</code> de la línea de argumentos.</p></details>
   <details><summary>No quiero el actualizador</summary><p>Podés sacar el <code>-javaagent:…</code> de los argumentos, pero entonces cada vez que haya cambios vas a tener que copiar a mano los mods nuevos (pedíselos a un admin), y si no coinciden con los del server no vas a poder entrar.</p></details>
   <details><summary>¿Cómo lo desinstalo?</summary><p>Abrí el instalador y tocá <b>Desinstalar TOPCRAFT</b> (podés conservar tus mundos). A mano: borrá la instalación en el launcher y la carpeta <code>%APPDATA%\.minecraft\modpacks\topcraft-deadlock</code>.</p></details>
   <details><summary>Uso Linux o Mac</summary><p>El instalador es solo para Windows. Seguí la instalación manual: la carpeta es <code>~/.minecraft/modpacks/topcraft-deadlock</code> (en Mac, <code>~/Library/Application Support/minecraft/…</code>) y en la línea de argumentos poné la ruta completa a <code>topcraft-updater.jar</code>.</p></details>
+  <div class="next"><a class="btn" href="#instalador">Ir al instalador</a><a class="btn alt" href="#manual">Instalación manual</a></div>
 </section>
 
 </main>
@@ -309,9 +334,16 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   setTimeout(() => b.textContent = 'Copiar', 1500);
 });
 
-// aparición al hacer scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// vistas: portada, instalador, manual y preguntas (se cambia con el # de la dirección)
+function route() {
+  const v = (location.hash || '#inicio').slice(1);
+  const name = ['instalador', 'manual', 'ayuda'].includes(v) ? v : 'inicio';
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.dataset.view === name));
+  $('#topbar').classList.toggle('on', name !== 'inicio');
+  document.querySelector('footer').style.display = name === 'inicio' ? 'none' : '';
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
 </script>
 </body>
 </html>

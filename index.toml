@@ -5,10 +5,6 @@ file = "config/topcraft/menu/fondo.gif"
 hash = "97721583b45c56c7970c38fda5291af064435f0475f4398ef446af45b4c23673"
 
 [[files]]
-file = "config/topcraft/sonidos/LEEME.txt"
-hash = "ae4aeed759be8dfad4cd447fc25512b038b866a1fcf62e90d104f874fa41906c"
-
-[[files]]
 file = "mods/ad-astra.pw.toml"
 hash = "d94f5fd662671e6f6f4bda5d89234aded7461a8a90d9f9fe3d5b8a7f17c25b54"
 metafile = true

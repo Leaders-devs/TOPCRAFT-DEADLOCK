@@ -1,0 +1,3 @@
+# Que Git no cambie los finales de linea de los archivos del pack (si no, packwiz ve otro hash y falla la descarga)
+config/** -text
+*.toml -text
