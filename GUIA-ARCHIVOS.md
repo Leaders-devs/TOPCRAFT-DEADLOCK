@@ -24,8 +24,9 @@ Hay 3 niveles. Cuanto más arriba, más fácil:
 **Archivos del server** (en la carpeta del server del host, no en el repo):
 - `config/topcraft/dias.json` → texto, parámetros y orden inicial de los cambios. Después de editarlo: `/topdia recargar` o el botón "Recargar dias.json". Se puede apagar uno con `"activa": false` y darle duración con `"duracion": N` (días).
 - `config/topcraft/npcs/*.json` → perfiles de NPC (los arma el Editor de NPCs). `/topnpc recargar`.
+- `config/topcraft/npcs/skins/*.png` → skins de NPC (64x64). Se eligen en el editor con "Skin: Del server"; no hace falta mandarlas a los jugadores.
 - `world/serverconfig/topcraft-server.toml` → cofre de muerte y fuego amigo. Reiniciar el server.
-- `server.properties` → `pvp=true` tiene que estar así (si no, nadie se pega aunque el panel diga PvP SÍ).
+- `server.properties` → `pvp=true` (si no, nadie se pega aunque el panel diga PvP SÍ), `online-mode=false` y `spawn-protection=0` (si no, los que no son op no pueden abrir cofres ni puertas cerca del spawn; para eso están las zonas de `/topzona`).
 - La clave de la IA (Groq) va SOLO acá en el server, nunca en el repo.
 
 ## B. Pack (repo, sin tocar el mod)
@@ -36,7 +37,6 @@ Hay 3 niveles. Cuanto más arriba, más fácil:
 | `config/topcraft/defaults/` | Configuración inicial de video, sonido, teclas y shader. Se copia **solo la primera vez**. Se arma con `.\copiar-config.ps1`; con `-Forzar` se vuelve a aplicar a todos. |
 | `config/topcraft/menu/fondo.gif` (o .png) | Fondo del menú principal. |
 | `config/topcraft/sonidos/*.ogg` | Sonidos propios (`death.ogg`, `life_lost.ogg`, etc.). `sonidos/minecraft/...` reemplaza sonidos de Minecraft. |
-| `config/topcraft/npcs/skins/*.png` | Skins de NPC por archivo. |
 | `shaderpacks/*.pw.toml` | Shaders que se bajan. |
 | `novedades.txt` | Las novedades de la terminal del menú (las lee de GitHub, no hace falta ni que actualicen). |
 | `docs/` | La página (GitHub Pages). No llega al juego. |
