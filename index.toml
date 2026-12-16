@@ -399,7 +399,7 @@ metafile = true
 
 [[files]]
 file = "mods/topcraft.jar"
-hash = "d66f521babb42ce986353bfbe1d5bd83d8ecb347a9b5ff7adc8204519769e349"
+hash = "e06f86bd7fd1ea444c7cfc3275ab85fb716cec0ee5ea954b325f9824c24968a7"
 
 [[files]]
 file = "mods/towns-and-towers.pw.toml"
