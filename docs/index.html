@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TOPCRAFT // Deadlock Edition · Instalación</title>
-<meta name="description" content="Cómo instalar el modpack TOPCRAFT - Deadlock Edition: instalador automático o instalación manual con SKlauncher o el launcher oficial.">
+<title>TOPCRAFT // Deadlock Edition · Server de Minecraft de los Tops</title>
+<meta name="description" content="TOPCRAFT - Deadlock Edition: server de Minecraft hardcore con vidas, ruleta de eventos, jefes, tiendas y NPCs. Abre el domingo 20/12 a las 12:00.">
 <link rel="icon" href="img/logo-planeta.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -107,6 +107,31 @@ details p{color:var(--dim);text-align:justify;margin:10px 0 0}
 footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;color:var(--dim);font-size:13px}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
 .zoom.on{display:grid}.zoom img{max-width:100%;max-height:100%;border:2px solid var(--pink)}
+/* ---------- el server */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:0 0 34px}
+.feat div{background:var(--panel);border:1px solid var(--line);padding:16px 18px;box-shadow:4px 4px 0 #000}
+.feat h4{margin:0 0 6px;color:var(--gold);font-size:14px}
+.feat p{margin:0;color:var(--dim);font-size:13px;text-align:left}
+.feat .ico{font-size:22px;display:block;margin-bottom:6px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0 0 34px}
+.item{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);padding:14px}
+.item img{width:48px;height:48px;image-rendering:pixelated;flex:none;background:#0e0a1f;border:1px solid var(--line);padding:4px}
+.item h4{margin:0 0 4px;font-size:13px;color:var(--text)}
+.item p{margin:0;color:var(--dim);font-size:12px;line-height:1.5}
+.item .d{display:inline-block;margin-top:6px;font-size:11px;color:var(--gold);border:1px solid var(--line);padding:0 6px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:0 0 34px}
+.bosses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 34px}
+.bosses div{border-left:3px solid var(--pink);background:var(--panel);padding:12px 14px}
+.bosses b{color:var(--text)}.bosses span{display:block;color:var(--dim);font-size:12px}
+h3.sub{font-size:12px;color:var(--cyan);margin:34px 0 14px}
+.soon{margin-bottom:12px;display:inline-flex;flex-direction:column;gap:4px;background:var(--panel);border:2px dashed var(--gold);padding:14px 22px;box-shadow:5px 5px 0 #000;color:var(--text);font-weight:700}
+.soon small{font-weight:400;color:var(--dim)}
+.opt.locked .badge{border-color:var(--gold);color:var(--gold)}
+.count{margin-top:14px;font-size:13px;color:var(--gold)}
+.more{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(16px,5vh,44px);z-index:2;display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:13px;background:rgba(23,16,46,.85);border:1px solid var(--line);padding:8px 14px}
+.more b{color:var(--gold);font-size:18px;line-height:1;transition:transform .15s}
+.more:hover{border-color:var(--pink)}.more:hover b{transform:translateX(4px)}
+@media(max-width:760px){.more{position:static;margin-top:22px}}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}.reveal.in{opacity:1;transform:none}
 </style>
 </head>
@@ -123,24 +148,91 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;colo
   <div class="wrap">
     <h1 class="title"><img src="img/titulo.png" alt="TOPCRAFT · Deadlock Edition"></h1>
     <div class="typed" id="typed"></div>
-    <p class="tag">Modpack de supervivencia hardcore de los Tops para Forge 1.20.1: vidas, ruleta de eventos, jefes y estructuras propias. Elegí cómo instalarlo; con las dos opciones el pack se actualiza solo cada vez que abrís el juego.</p>
+    <p class="tag">Server de Minecraft hardcore de los Tops para Forge 1.20.1: tres vidas, cambios que endurecen el mundo cada día, ruleta de eventos, jefes, tiendas y NPCs propios. Abre el <b>domingo 20/12 a las 12:00</b>.</p>
+    <div class="count" id="count"></div>
     <div class="ver" id="ver">Buscando la última versión…</div>
     <div class="choose">
-      <a class="opt" href="#instalador"><h3 class="px">Instalador</h3><p>Un .exe que hace todo: Java, Forge, mods y el perfil del launcher.</p><span class="badge">Recomendado · 2 minutos</span></a>
-      <a class="opt" href="#manual"><h3 class="px">Manual</h3><p>Paso a paso con las herramientas oficiales. Para SKlauncher o el launcher oficial.</p><span class="badge">Unos 10 minutos</span></a>
+      <a class="opt dl-opt" href="#instalador"><h3 class="px">Instalador</h3><p>Un .exe que hace todo: Java, Forge, mods y el perfil del launcher.</p><span class="badge">Recomendado · 2 minutos</span></a>
+      <a class="opt dl-opt" href="#manual"><h3 class="px">Manual</h3><p>Paso a paso con las herramientas oficiales. Para SKlauncher o el launcher oficial.</p><span class="badge">Unos 10 minutos</span></a>
     </div>
     <div class="faqlink"><a class="discord" href="https://discord.gg/BCjDX7sMS" target="_blank" rel="noopener"><svg viewBox="0 0 127.14 96.36" aria-hidden="true"><path d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg> Entrar al Discord</a><span>¿Dudas? <a href="#ayuda">¿Es seguro? y otras preguntas</a></span></div>
   </div>
+  <a class="more" href="#servidor">¿De qué se trata el server? <b>→</b></a>
 </header>
 
 <main class="wrap">
+
+<!-- ================================================================ EL SERVER -->
+<section id="servidor" class="view" data-view="servidor">
+  <h2 class="px">¿De qué se trata?</h2>
+  <p class="lead">TOPCRAFT - Deadlock Edition es el server anual de los Tops: unas tres semanas de supervivencia hardcore donde el mundo se pone más difícil cada día. Se juega en equipos, cada muerte cuenta y nadie sabe qué cambio viene mañana. El mod lo hicimos nosotros, desde los objetos hasta los jefes.</p>
+
+  <div class="feat">
+    <div><span class="ico">♥</span><h4>Tres vidas</h4><p>Cada muerte te saca una vida y te baja la vida máxima. Con cero vidas quedás eliminado y salís del server, pero tu equipo te puede revivir en el Altar de Compilación.</p></div>
+    <div><span class="ico">☀</span><h4>Un cambio nuevo cada día</h4><p>El día 0 es para arrancar tranquilos. Desde ahí, cada medianoche se activan dos cambios leves y uno duro que se quedan hasta el final: mobs más fuertes, hambre más rápida, lluvia ácida y muchos más.</p></div>
+    <div><span class="ico">⟳</span><h4>Ruleta de eventos</h4><p>Cada tanto gira la ruleta y arranca un evento para todos: Lluvia de Meteoros, Horda, Corte de Luz, Fiebre Minera, Apocalipsis TrueRMS, contrarrelojes y más. Salen al azar, pero no se repiten hasta que salieron todos.</p></div>
+    <div><span class="ico">✋</span><h4>Votaciones</h4><p>Cada tres días se vota. El más votado gana una vida extra o vuelve al juego si estaba eliminado.</p></div>
+    <div><span class="ico">⚔</span><h4>Equipos y PvP</h4><p>Armá tu equipo con <code>/topequipo</code>. Entre compañeros no hay daño; contra los demás, sí. Pegarle a alguien sin motivo tiene castigo.</p></div>
+    <div><span class="ico">⚖</span><h4>Tiendas de jugadores</h4><p>Comprá un NPC con diamantes y convertilo en tu tienda: le ponés nombre, skin y qué vende. Vende solo, aunque no estés conectado.</p></div>
+    <div><span class="ico">☺</span><h4>NPCs y misiones</h4><p>Hay personajes con historia que te hablan, comercian y te dan misiones con recompensas.</p></div>
+    <div><span class="ico">✉</span><h4>Libro de Viaje</h4><p>Guardá lugares y jugadores en hojas y viajá entre ellos pagando experiencia.</p></div>
+    <div><span class="ico">☠</span><h4>Jefes y estructuras</h4><p>Jefes con modelos propios, un dragón más difícil, dungeons y estructuras hechas para el server, además de mods de exploración.</p></div>
+    <div><span class="ico">⌨</span><h4>Todo a mano en el juego</h4><p>Tocá <b>H</b> para ver los cambios activos, los objetos y sus crafteos. <code>/tophelp</code> te muestra todos los comandos.</p></div>
+  </div>
+
+  <h3 class="sub px">Algunos objetos</h3>
+  <div class="items">
+    <div class="item"><img src="img/items/tops_globales_sword.png" alt=""><div><h4>Espada de los Tops Globales</h4><p>Se forja con un ritual sobre un faro. En mano le da Fuerza y Resistencia a tu equipo, y con click derecho lanza una Órbita Global. Irrompible.</p><span class="d">Ritual</span></div></div>
+    <div class="item"><img src="img/items/ieee_sword.png" alt=""><div><h4>Espada de la IEEE</h4><p>Descarga Electrostática: un rayo en cadena que paraliza hasta 4 enemigos.</p><span class="d">Día 6</span></div></div>
+    <div class="item"><img src="img/items/brute_hammer.png" alt=""><div><h4>Martillo de Fuerza Bruta</h4><p>Golpeá el suelo y lanzá por el aire a todo lo que esté cerca.</p><span class="d">Día 8</span></div></div>
+    <div class="item"><img src="img/items/truerms_rifle.png" alt=""><div><h4>Rifle de Pulsos TrueRMS</h4><p>Dispara una onda de energía de 48 bloques. Gasta Baterías de Litio.</p><span class="d">Día 12</span></div></div>
+    <div class="item"><img src="img/items/firewall_shield.png" alt=""><div><h4>Escudo de Firewall</h4><p>Devuelve los proyectiles el doble de rápido y prendidos fuego.</p><span class="d">Día 4</span></div></div>
+    <div class="item"><img src="img/items/overclock_apple.png" alt=""><div><h4>Manzanas</h4><p>De Esmeralda, Overclock y de Netherite: curación, velocidad extrema o hasta invulnerabilidad por unos segundos.</p><span class="d">Días 3 a 10</span></div></div>
+    <div class="item"><img src="img/items/totem_daemon.png" alt=""><div><h4>Tótems</h4><p>Watchdog te manda a tu cama, Catch-Exception te salva del vacío y Daemon funciona desde la ranura de amuleto.</p><span class="d">Días 7 a 12</span></div></div>
+    <div class="item"><img src="img/items/kernel_catalyst.png" alt=""><div><h4>Catalizador de Kernel</h4><p>Se usa en el Altar de Compilación para revivir a un compañero.</p><span class="d">Drop de jefes</span></div></div>
+    <div class="item"><img src="img/items/travel_book.png" alt=""><div><h4>Libro de Viaje</h4><p>Hasta 54 hojas con lugares o jugadores para viajar.</p><span class="d">Crafteo</span></div></div>
+    <div class="item"><img src="img/items/war_horn.png" alt=""><div><h4>Cuerno de Guerra</h4><p>Le da Velocidad y Fuerza a todo tu equipo cerca.</p></div></div>
+    <div class="item"><img src="img/items/hunter_compass.png" alt=""><div><h4>Brújula del Cazador</h4><p>Te marca el enemigo más cercano… y él se da cuenta.</p></div></div>
+    <div class="item"><img src="img/items/mate.png" alt=""><div><h4>Mate y empanadas</h4><p>El mate da Prisa y Velocidad, y se le puede convidar a un compañero.</p></div></div>
+    <div class="item"><img src="img/items/golden_heart.png" alt=""><div><h4>Corazón Dorado</h4><p>Lo suelta el Wither Dorado: +4 corazones mientras lo tengas encima.</p><span class="d">Jefe</span></div></div>
+    <div class="item"><img src="img/items/dragon_scale.png" alt=""><div><h4>Escama del Dragón</h4><p>Para todos los que peleen contra el Ender Dragon: sin daño por caída.</p><span class="d">Jefe</span></div></div>
+  </div>
+
+  <h3 class="sub px">Enemigos y jefes</h3>
+  <div class="bosses">
+    <div><b>Coloso</b><span>Stack Overflow: grande, duro y rompe puertas.</span></div>
+    <div><b>Francotirador</b><span>Packet Loss: te dispara de lejos.</span></div>
+    <div><b>Creeper Abisal</b><span>NullPointer: mejor no dejarlo acercarse.</span></div>
+    <div><b>Arquitecto de Silicio</b><span>Jefe con modelo propio.</span></div>
+    <div><b>Wither Dorado</b><span>Una versión mucho peor del Wither.</span></div>
+    <div><b>Ender Dragon</b><span>Más vida, guardias y bolas de fuego.</span></div>
+  </div>
+
+  <h3 class="sub px" id="galT">Capturas</h3>
+  <div class="gal" id="gal">
+    <div class="shot" data-img="srv-01-spawn.png" data-alt="El spawn del server"></div>
+    <div class="shot" data-img="srv-02-npc.png" data-alt="Un NPC con misiones"></div>
+    <div class="shot" data-img="srv-03-ruleta.png" data-alt="La ruleta de eventos"></div>
+    <div class="shot" data-img="srv-04-jefe.png" data-alt="Un jefe"></div>
+  </div>
+
+  <h3 class="sub px">Preguntas frecuentes</h3>
+  <details><summary>¿Cuándo abre y cuánto dura?</summary><p>Abre el domingo 20/12 a las 12:00 y dura unas tres semanas. El modpack se puede descargar desde el domingo a la mañana.</p></details>
+  <details><summary>¿Necesito Minecraft original (premium)?</summary><p>No. Entran cuentas premium y no premium (por ejemplo, con SKlauncher). La primera vez que entres elegís un PIN de 4 números, así nadie más puede usar tu nombre.</p></details>
+  <details><summary>¿Qué pasa si pierdo las tres vidas?</summary><p>Quedás eliminado: mirás un rato como espectador y el server te saca. No podés volver a entrar hasta que tu equipo te reviva en el Altar o ganes una votación. Cambiarte el nombre no sirve.</p></details>
+  <details><summary>¿Puedo jugar desde la misma casa que otro jugador?</summary><p>Sí. Cada uno con su cuenta y su PIN. Si un admin te lo pide, avisá en el Discord quién juega desde tu casa.</p></details>
+  <details><summary>¿Qué PC necesito?</summary><p>Con 8 GB de RAM anda; con 16 GB, mejor. Los shaders vienen apagados y los podés prender si tu PC aguanta.</p></details>
+  <details><summary>¿Hay chat de voz?</summary><p>Sí, por proximidad: escuchás a los que están cerca tuyo en el juego. Se configura con la tecla V.</p></details>
+  <details><summary>¿Y si el juego se cierra o va lento?</summary><p>Mirá <a href="#ayuda">Preguntas y problemas</a>, que tiene las soluciones más comunes, o preguntá en el Discord.</p></details>
+  <div class="next"><a class="btn" href="#instalador">Cómo instalarlo</a><a class="btn alt" href="https://discord.gg/BCjDX7sMS" target="_blank" rel="noopener">Entrar al Discord</a></div>
+</section>
 
 <!-- ================================================================ INSTALADOR -->
 <section id="instalador" class="view" data-view="instalador">
   <h2 class="px">Opción 1 · Instalador</h2>
   <p class="lead">Sirve para SKlauncher y para el launcher oficial de Minecraft: los dos leen los perfiles del mismo lugar. Si ya lo tenías instalado, volver a abrirlo lo repara y también trae el botón para desinstalar.</p>
   <div class="dl">
-    <a class="btn" id="dlExe" href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/Instalar-TopCraft.exe">⬇ Descargar instalador <small>Windows · .exe</small></a>
+    <a class="btn dl" id="dlExe" href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/Instalar-TopCraft.exe">⬇ Descargar instalador <small>Windows · .exe</small></a>
     <a class="btn alt" href="#ayuda">¿Es seguro?</a>
   </div>
   <div class="steps">
@@ -174,7 +266,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:24px 0 40px;colo
   <h2 class="px">Opción 2 · Manual</h2>
   <p class="lead">Hacés todo vos con herramientas oficiales. Lo único nuestro es el actualizador (<code>topcraft-updater.jar</code>), que se engancha al abrir el juego para bajar los mods y sus cambios; su código está en el repo. Si no lo querés, ver la pregunta del final.</p>
   <div class="dl">
-    <a class="btn" href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/TopCraft-manual.zip">⬇ Descargar TopCraft-manual.zip <small>actualizador + ícono</small></a>
+    <a class="btn" href="https://github.com/Leaders-devs/TOPCRAFT-DEADLOCK/releases/latest/download/TopCraft-manual.zip" data-dl="1">⬇ Descargar TopCraft-manual.zip <small>actualizador + ícono</small></a>
     <a class="btn alt" href="https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29-installer.jar">⬇ Forge 1.20.1-47.4.29</a>
   </div>
 
@@ -310,7 +402,14 @@ document.querySelectorAll('.shot').forEach(s => {
   const img = new Image();
   img.alt = s.dataset.alt;
   img.onload = () => { s.innerHTML = ''; s.appendChild(img); img.onclick = () => { $('#zoom img').src = img.src; $('#zoom').classList.add('on'); }; };
-  img.onerror = () => { s.innerHTML = `<div class="ph"><b>▣</b>${s.dataset.alt}<br><small>img/capturas/${s.dataset.img}</small></div>`; };
+  img.onerror = () => {
+    if (s.closest('#gal')) { // capturas del server: si todavía no están, no se muestra nada
+      s.remove();
+      if (!document.querySelector('#gal .shot')) { $('#gal').style.display = 'none'; $('#galT').style.display = 'none'; }
+      return;
+    }
+    s.innerHTML = `<div class="ph"><b>▣</b>${s.dataset.alt}<br><small>img/capturas/${s.dataset.img}</small></div>`;
+  };
   img.src = 'img/capturas/' + s.dataset.img;
 });
 $('#zoom').onclick = () => $('#zoom').classList.remove('on');
@@ -340,10 +439,40 @@ document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   setTimeout(() => b.textContent = 'Copiar', 1500);
 });
 
-// vistas: portada, instalador, manual y preguntas (se cambia con el # de la dirección)
+// descargas: se habilitan solas el domingo 20/12 a las 9:00 (hora de Argentina)
+const OPEN = new Date('2026-12-20T09:00:00-03:00');
+function left(ms) {
+  const d = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60;
+  return (d ? d + ' d ' : '') + h + ' h ' + m + ' min';
+}
+function gate() {
+  const ms = OPEN - Date.now(), locked = ms > 0;
+  document.querySelectorAll('.dl, [data-dl]').forEach(a => {
+    if (!a.dataset.href) a.dataset.href = a.getAttribute('href');
+    let s = a.nextElementSibling && a.nextElementSibling.classList.contains('soon') ? a.nextElementSibling : null;
+    if (locked) {
+      a.style.display = 'none';
+      if (!s) { s = document.createElement('div'); s.className = 'soon'; a.after(s); }
+      s.innerHTML = '🔒 Próximamente <small>Se puede descargar desde el domingo 20/12 a las 9:00 · faltan ' + left(ms) + '</small>';
+    } else { a.style.display = ''; if (s) s.remove(); }
+  });
+  document.querySelectorAll('.dl-opt').forEach(o => {
+    o.classList.toggle('locked', locked);
+    const b = o.querySelector('.badge');
+    if (!b.dataset.t) b.dataset.t = b.textContent;
+    b.textContent = locked ? 'Próximamente · domingo 9:00' : b.dataset.t;
+  });
+  $('#ver').style.display = locked ? 'none' : '';
+  const c = $('#count');
+  const toServer = new Date('2026-12-20T12:00:00-03:00') - Date.now();
+  c.textContent = toServer > 0 ? '⏱ Faltan ' + left(toServer) + ' para que abra el server' : '● El server está abierto: 35.215.201.126';
+}
+gate(); setInterval(gate, 30000);
+
+// vistas: portada, el server, instalador, manual y preguntas (se cambia con el # de la dirección)
 function route() {
   const v = (location.hash || '#inicio').slice(1);
-  const name = ['instalador', 'manual', 'ayuda'].includes(v) ? v : 'inicio';
+  const name = ['servidor', 'instalador', 'manual', 'ayuda'].includes(v) ? v : 'inicio';
   document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.dataset.view === name));
   $('#topbar').classList.toggle('on', name !== 'inicio');
   document.querySelector('footer').style.display = name === 'inicio' ? 'none' : '';

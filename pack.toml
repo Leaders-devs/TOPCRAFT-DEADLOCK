@@ -1,12 +1,12 @@
 name = "TopCraft - Deadlock Edition"
 author = "Los Tops"
-version = "0.1.0"
+version = "1.0.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "944b3c8ec2b8b924fb963d5c47bfc13f47add65546ec744b080b154e9a048d78"
+hash = "9387b781c2ff65951baff6ad0ca9d1b821122a1e0ffa952ace243c284a26ed65"
 
 [versions]
 forge = "47.4.29"

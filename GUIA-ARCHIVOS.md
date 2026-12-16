@@ -27,7 +27,7 @@ Hay 3 niveles. Cuanto más arriba, más fácil:
 - `config/topcraft/npcs/skins/*.png` → skins de NPC (64x64). Se eligen en el editor con "Skin: Del server"; no hace falta mandarlas a los jugadores.
 - `world/serverconfig/topcraft-server.toml` → cofre de muerte y fuego amigo. Reiniciar el server.
 - `server.properties` → `pvp=true` (si no, nadie se pega aunque el panel diga PvP SÍ), `online-mode=false` y `spawn-protection=0` (si no, los que no son op no pueden abrir cofres ni puertas cerca del spawn; para eso están las zonas de `/topzona`).
-- La clave de la IA (Groq) va SOLO acá en el server, nunca en el repo.
+- `config/topcraft/ia.json` → IA de los NPC: claves y servicios (Groq, OpenRouter, Gemini, DeepSeek). Se crea solo la primera vez que arranca el server. Va SOLO en el server, nunca en el repo. Después de editarlo: `/topia recargar`; `/topia` muestra el estado.
 
 ## B. Pack (repo, sin tocar el mod)
 

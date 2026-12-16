@@ -1,3 +1,6 @@
 packwiz.exe
 fallidos.txt
 *.log
+
+# claves de la IA: SOLO en el server, nunca en el repo
+config/topcraft/ia.json
