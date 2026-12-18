@@ -118,6 +118,11 @@ hash = "903352ffbd84d4b95fed905893f4715d9c3f88ec9fff6fb06f6e359e0b839dc3"
 metafile = true
 
 [[files]]
+file = "mods/codechicken-lib.pw.toml"
+hash = "51c03c1c69e5def43537182d7e580de1ed928d9c6261c09070f8c63004db0a72"
+metafile = true
+
+[[files]]
 file = "mods/cognition.pw.toml"
 hash = "1d5a7ab815f78ea57481a8fa04d3006393b7c3bdc89e9e3da8148aa0e1b8a05d"
 metafile = true
@@ -155,6 +160,11 @@ metafile = true
 [[files]]
 file = "mods/end-remastered-promax.pw.toml"
 hash = "cb6bdcdc26e363ec50c6a06e638a8e3271976ce8d6adf4e937a3e0e322cce070"
+metafile = true
+
+[[files]]
+file = "mods/ender-storage.pw.toml"
+hash = "d80a7df0d6d2c6a90c57a7266f89c1f75d298251203f7fe0520d16e3616ffeeb"
 metafile = true
 
 [[files]]
@@ -399,7 +409,7 @@ metafile = true
 
 [[files]]
 file = "mods/topcraft.jar"
-hash = "e06f86bd7fd1ea444c7cfc3275ab85fb716cec0ee5ea954b325f9824c24968a7"
+hash = "0f40a84a47bf9816337088ec7c90edfa50719cf20623bb51a44fa1a13bab24de"
 
 [[files]]
 file = "mods/towns-and-towers.pw.toml"
