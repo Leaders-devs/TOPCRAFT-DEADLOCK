@@ -13,7 +13,7 @@ $agregar = @(
   "alexs-caves",             # 6 biomas de cuevas (usa Citadel)
   "blood-magic",             # magia de sangre
   "cognition",               # obelisco para guardar experiencia
-  "ad-astra"                 # espacio liviano (si no lo quieren, borren esta línea)
+  # "ad-astra" se sacó del pack (dic 2026): no volver a agregar
 )
 
 foreach ($m in $sacar) {

@@ -72,7 +72,7 @@
     $('ver').textContent = 'v' + i.version;
     $('launchers').innerHTML = (i.launchers.length ? i.launchers : ['No encontré ninguno (igual se puede instalar)'])
       .map(l => `<span class="chip ${i.launchers.length ? 'on' : ''}">${l}</span>`).join(' ');
-    const opts = [4096, 5120, 6144, 8192, 10240].filter(m => !i.ramTotal || m <= i.ramTotal - 2048 || m === 4096);
+    const opts = [4096, 5120, 6144, 8192].filter(m => !i.ramTotal || m <= i.ramTotal - 3072 || m === 4096); // siempre quedan 3 GB para Windows
     $('ram').innerHTML = opts.map(m => `<option value="${m}" ${m === i.ramRecommended ? 'selected' : ''}>${m / 1024} GB${m === i.ramRecommended ? ' (recomendado)' : ''}</option>`).join('');
     $('ramInfo').textContent = i.ramTotal ? `tu PC tiene ${Math.round(i.ramTotal / 1024)} GB` : '';
     if (i.installed) { go.textContent = 'REPARAR / ACTUALIZAR'; } else { $('unLink').classList.add('hidden'); }

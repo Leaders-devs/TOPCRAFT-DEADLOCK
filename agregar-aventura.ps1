@@ -5,7 +5,7 @@ if (-not (Test-Path ".\packwiz.exe")) { Write-Host "Falta packwiz.exe en esta ca
 
 $mods = @(
   # Mundo: terreno y biomas
-  "terralith","tectonic",
+  "terralith",  # tectonic se sacó del pack (dic 2026)
   # Estructuras y pueblos
   "towns-and-towers","repurposed-structures-forge","idas","structory","explorify",
   "dungeons-enhanced","when-dungeons-arise-seven-seas",

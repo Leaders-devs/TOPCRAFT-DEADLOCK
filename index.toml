@@ -33,11 +33,6 @@ file = "config/topcraft/sonidos/life_lost.ogg"
 hash = "97a255ca226533e456d8ef83156bc2c9dcda7269dbffcb8ff5eb73e911978930"
 
 [[files]]
-file = "mods/ad-astra.pw.toml"
-hash = "d94f5fd662671e6f6f4bda5d89234aded7461a8a90d9f9fe3d5b8a7f17c25b54"
-metafile = true
-
-[[files]]
 file = "mods/ai-improvements.pw.toml"
 hash = "a2c8b09b27514ebbf069afb6b28e5adb643c333dda0668b118e54bd949910ec5"
 metafile = true
@@ -68,6 +63,11 @@ hash = "f2cfd748f6563a086f3194561b54e02728d26d1d53584fbb5ca0901baa4c229e"
 metafile = true
 
 [[files]]
+file = "mods/badoptimizations.pw.toml"
+hash = "f257604545941d11f4f44d4616ea24427ef0f8e1a056bbb65567081b6f7efb31"
+metafile = true
+
+[[files]]
 file = "mods/blood-magic.pw.toml"
 hash = "63aab7e879e8608e55706524f0928fe9c65b431d78ce513e6077405af2c3c8b7"
 metafile = true
@@ -80,11 +80,6 @@ metafile = true
 [[files]]
 file = "mods/botania.pw.toml"
 hash = "ff2aa5045d98d0303e288dd37a1613c6376d8cfe2c829219e6e7283fb86008bb"
-metafile = true
-
-[[files]]
-file = "mods/botarium.pw.toml"
-hash = "440a806e54d48cd4c5ef447ff8f1a6cd9a99d53d02ab90d50204be9b31c2f30d"
 metafile = true
 
 [[files]]
@@ -150,6 +145,11 @@ metafile = true
 [[files]]
 file = "mods/dungeons-enhanced.pw.toml"
 hash = "f92b1de448bacea6a7284be87a8f255f0b6ea9157d3ea031920c8f95d21792f2"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "3536a1f34a01f70645e10b78f030d913fe1eea791b6c8c6ec1ec3fc5a9d5dfdd"
 metafile = true
 
 [[files]]
@@ -223,6 +223,11 @@ hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
 metafile = true
 
 [[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "2a80f526c63a62a45c4032bd21c5ae7ed7f3ac54070b2a563575edf0fee23c74"
+metafile = true
+
+[[files]]
 file = "mods/integrated-api.pw.toml"
 hash = "a908fe2cad31045ceffbdc0fc3a7f0179faf404383e654def9f16d24316e8012"
 metafile = true
@@ -265,6 +270,11 @@ metafile = true
 [[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "f3b6b7cd660a91a34a4e18010c9eaacaeb7ff306cadfee14431fa25a15b041ec"
+metafile = true
+
+[[files]]
+file = "mods/memoryleakfix.pw.toml"
+hash = "4b6a69fa345c59e583eb6dc94e4b165709daa9a67605bd02eb99d9095631d8e4"
 metafile = true
 
 [[files]]
@@ -320,16 +330,6 @@ metafile = true
 [[files]]
 file = "mods/repurposed-structures-forge.pw.toml"
 hash = "ac309378909ec0721542e02053438c8b010fd2451a1b0a930a35b32bb7c2f5d0"
-metafile = true
-
-[[files]]
-file = "mods/resourceful-config.pw.toml"
-hash = "b85e8417e797be3fdae046c487eeda8f54cdc88f3f20e462e0e229f8dd734214"
-metafile = true
-
-[[files]]
-file = "mods/resourceful-lib.pw.toml"
-hash = "5c07edd0c8fe82e85efd6c027476ba54cf98291526803b74614c3436292e4ab6"
 metafile = true
 
 [[files]]
@@ -395,11 +395,6 @@ metafile = true
 [[files]]
 file = "mods/supplementaries.pw.toml"
 hash = "7a9a3d72c52eedc45610fd4fbb62ca4081ac8fb6c421347b33587b07faf4ff69"
-metafile = true
-
-[[files]]
-file = "mods/tectonic.pw.toml"
-hash = "23c3dddf24d8d65b2ad798247389647b47e10439dca2c46b1c958a8d2b0a1841"
 metafile = true
 
 [[files]]
