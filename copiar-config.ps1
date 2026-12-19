@@ -14,9 +14,9 @@ $def  = Join-Path $repo 'config\topcraft\defaults'
 $archivos = @(
   'options.txt',                       # video, sonido, teclas, idioma, FOV, brillo
   'config\embeddium-options.json',     # opciones de video de Embeddium
-  'config\oculus.properties',          # shader elegido y si arranca prendido
-  'config\xaero\minimap.txt',          # minimapa (si lo configuraste)
-  'config\xaerominimap.txt'
+  'config\oculus.properties'           # shader elegido y si arranca prendido
+  # (Xaero's se sacó del pack: el mapa ahora es Diorama)
+  # 'config\xaerominimap.txt'
 )
 
 if (-not (Test-Path $inst)) { Write-Host "No encontré la instancia en $inst" -ForegroundColor Red; exit 1 }

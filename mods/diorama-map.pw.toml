@@ -1,0 +1,13 @@
+name = "Diorama"
+filename = "diorama-0.13.0+forge-1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/kwpTgbCk/versions/n2Ps9NKs/diorama-0.13.0%2Bforge-1.20.1.jar"
+hash-format = "sha1"
+hash = "6b46514253a48c78bbfdc183e89d6bb4683f418d"
+
+[update]
+[update.modrinth]
+mod-id = "kwpTgbCk"
+version = "n2Ps9NKs"

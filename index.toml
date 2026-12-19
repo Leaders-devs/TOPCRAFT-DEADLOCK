@@ -143,6 +143,11 @@ hash = "8460f4054fcef61c761527ce7ec1986f1a8fba9a0a96723e565912c8e99adead"
 metafile = true
 
 [[files]]
+file = "mods/diorama-map.pw.toml"
+hash = "0a2f76ce217ef1498968d974e4bfdf8db90a3b95893fba4e242046921f102b9b"
+metafile = true
+
+[[files]]
 file = "mods/dungeons-enhanced.pw.toml"
 hash = "f92b1de448bacea6a7284be87a8f255f0b6ea9157d3ea031920c8f95d21792f2"
 metafile = true
@@ -404,7 +409,7 @@ metafile = true
 
 [[files]]
 file = "mods/topcraft.jar"
-hash = "fd8b9e0723a03cfe49e1226fd322d5e34b6d86e71915e37d9fdf6b8af22ee33d"
+hash = "561311f9c04ab41ac65695fb2d36a2ac31f7249710bf57a19d6d5ffef085c587"
 
 [[files]]
 file = "mods/towns-and-towers.pw.toml"
@@ -439,16 +444,6 @@ metafile = true
 [[files]]
 file = "mods/when-dungeons-arise.pw.toml"
 hash = "1901cefc095dfaeafb78fc34610febb36f9e4a0ae32f7b96f484f0dacc94c681"
-metafile = true
-
-[[files]]
-file = "mods/xaeros-minimap.pw.toml"
-hash = "7f87fe777d2f09bf5f19f06dc69b60023bc8caf34cba74ab6b62005cf184b348"
-metafile = true
-
-[[files]]
-file = "mods/xaeros-world-map.pw.toml"
-hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
 metafile = true
 
 [[files]]
@@ -504,6 +499,11 @@ metafile = true
 [[files]]
 file = "mods/yungs-extras.pw.toml"
 hash = "cbc4a42265c7235d95f596f4d03819d868e002c2b175f2f6bd30420416a7cef2"
+metafile = true
+
+[[files]]
+file = "mods/zume.pw.toml"
+hash = "f0c0d6558b97cd4e3ae49813ff803021da3c85d73488b25a4e4422dd53bef1f7"
 metafile = true
 
 [[files]]

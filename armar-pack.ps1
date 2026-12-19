@@ -19,7 +19,7 @@ $mods = @(
   "when-dungeons-arise","yungs-better-dungeons","yungs-better-strongholds","yungs-better-mineshafts",
   "yungs-better-nether-fortresses","mowzies-mobs","bosses-of-mass-destruction-forge","alexs-mobs",
   # Combate y utilidad
-  "simply-swords","curios","jei","jade","xaeros-minimap","xaeros-world-map","simple-voice-chat",
+  "simply-swords","curios","jei","jade","diorama-map","zume","simple-voice-chat",
   # NPCs y skins
   "easy-npc","offlineskins"
 )
