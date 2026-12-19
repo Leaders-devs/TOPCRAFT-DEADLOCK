@@ -33,7 +33,7 @@ Hay 3 niveles. Cuanto más arriba, más fácil:
 
 | Archivo / carpeta | Qué cambia |
 |---|---|
-| `mods/*.pw.toml` | Agregar o sacar mods (`.\actualizar-mods.ps1` o `packwiz modrinth add ...`). Si es un mod que también va en el server, el host lo tiene que poner igual. |
+| `mods/*.pw.toml` | Agregar o sacar mods (`.\packwiz.exe modrinth add <nombre> -y` y después `.\packwiz.exe refresh`). Si es un mod que también va en el server, el host lo tiene que poner igual. |
 | `config/topcraft/defaults/` | Configuración inicial de video, sonido, teclas y shader. Se copia **solo la primera vez**. Se arma con `.\copiar-config.ps1`; con `-Forzar` se vuelve a aplicar a todos. |
 | `config/topcraft/menu/fondo.gif` (o .png) | Fondo del menú principal. |
 | `config/topcraft/sonidos/*.ogg` | Sonidos propios (`death.ogg`, `life_lost.ogg`, etc.). `sonidos/minecraft/...` reemplaza sonidos de Minecraft. |
